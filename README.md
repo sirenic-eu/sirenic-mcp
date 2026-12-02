@@ -44,6 +44,13 @@ Prefer a remote server? Clients that speak streamable HTTP can use `https://api.
 tool takes an `x_payment` argument), or the OAuth connector `https://api.sirenic.eu/mcp/connecteur`: see
 [api.sirenic.eu/en/connectors](https://api.sirenic.eu/en/connectors).
 
+## Try it on Glama
+
+[![sirenic-eu/sirenic-mcp MCP server](https://glama.ai/mcp/servers/sirenic-eu/sirenic-mcp/badges/score.svg)](https://glama.ai/mcp/servers/sirenic-eu/sirenic-mcp)
+
+The [Glama listing of this server](https://glama.ai/mcp/servers/sirenic-eu/sirenic-mcp) lets you browse its tools and
+check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing it.
+
 ## Two ways to pay
 
 | Rail | Set | What happens |
