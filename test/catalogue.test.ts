@@ -6,7 +6,7 @@
  */
 import { afterEach, describe, expect, it } from "vitest";
 import type { Tool } from "@modelcontextprotocol/sdk/types.js";
-import { catalogueFromSnapshot, PAYMENT_ARGUMENTS, refreshCatalogue, toLocalTool } from "../src/catalogue.js";
+import { catalogueFromSnapshot, localInstructions, PAYING_HERE, PAYMENT_ARGUMENTS, refreshCatalogue, toLocalTool } from "../src/catalogue.js";
 import type { Snapshot } from "../src/snapshot.js";
 import { REMOTE, SNAPSHOT, dataReply } from "./helpers/fixtures.js";
 import { localServer } from "./helpers/local.js";
@@ -51,9 +51,21 @@ describe("C: the snapshot is the source of the tools served", () => {
     const { tools } = await t.client.listTools();
     expect(tools.length).toBe(SNAPSHOT.tools.length);
     expect(tools.map((x) => x.name)).toEqual(SNAPSHOT.tools.map((x) => x.name));
-    expect(t.client.getInstructions()).toBe(SNAPSHOT.instructions);
+    expect(t.client.getInstructions()).toBe(localInstructions(SNAPSHOT.instructions));
     expect(t.api.requests).toEqual([]);
     expect(t.local.tools.refreshed).toBe(false);
+  });
+
+  it("the instructions say how this package pays: the hosted paragraph on the payment arguments is replaced, at its place, and no argument of payment is named", () => {
+    const hosted = "Cite the citation.\n\nPaying: every paid tool takes two optional arguments. api_key: a key. x_payment: a signature.\n\nReading results: resultat.";
+    expect(localInstructions(hosted)).toBe(`Cite the citation.\n\n${PAYING_HERE}\n\nReading results: resultat.`);
+    expect(localInstructions("Cite the citation.")).toBe(`Cite the citation.\n\n${PAYING_HERE}`);
+    expect(localInstructions(undefined)).toBe(PAYING_HERE);
+    const served = localInstructions(SNAPSHOT.instructions);
+    for (const name of PAYMENT_ARGUMENTS) expect(served).not.toContain(name);
+    expect(served.split("\n\n").filter((p) => p === PAYING_HERE)).toHaveLength(1);
+    for (const env of ["SIRENIC_API_KEY", "SIRENIC_WALLET_KEY", "SIRENIC_MAX_PER_CALL", "SIRENIC_MAX_PER_SESSION"]) expect(PAYING_HERE).toContain(env);
+    expect(PAYING_HERE).not.toContain("\u2014");
   });
 
   it("the model cannot pass a payment parameter: x_payment and api_key are dropped before the call", async () => {
@@ -177,7 +189,7 @@ describe("Q1 A and m3: the hosted list brings the list up to date, never the cal
     const { tools } = await t.client.listTools();
     expect(tools.length).toBe(SNAPSHOT.tools.length - 1);
     expect(t.local.tools.refreshed).toBe(true);
-    expect(t.client.getInstructions()).toBe("Hosted instructions.");
+    expect(t.client.getInstructions()).toBe(`Hosted instructions.\n\n${PAYING_HERE}`);
     expect(t.logs).toContain("withdrawn by the Sirenic server, not served: suggest_company_names");
     // the key never travels to /mcp
     const mcp = t.api.mcp!.requests;

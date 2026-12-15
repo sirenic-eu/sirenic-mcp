@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.2.1 (2026-12-15)
+
+The snapshot read again from the Sirenic server, after the server's schemas were corrected for this package.
+
+- Current prices. The snapshot `catalogue/instantane.json` (119 tools) is read on 2026-12-15 from the Sirenic server
+  1.2.1, with the prices the API charges today: a French company profile $0.01 per call (0.2.0 showed $0.005), a KYB
+  file $0.90 ($0.15), the identity batch $0.03 per line. The README table is regenerated (`npm run tableau`); a
+  maximum equal to the base is shown as one figure.
+- Patterns read as written. The hosted schemas carry no regex flag any more: an identifier that takes either case says
+  so with a character class (Swiss, Romanian, Portuguese, Polish, Irish and Cypriot identifiers, French departments).
+  The package reads a pattern as written; 0.2.0 retried it case-insensitively because the served pattern had lost the
+  flag. A value the hosted server refuses is now refused here too, before any call.
+- Instructions about paying. The server's instructions are served with this package's own paragraph on paying
+  (`SIRENIC_API_KEY`, `SIRENIC_WALLET_KEY`, the caps) in place of the hosted one, which named the two payment
+  arguments the package removes. No tool description names them any more. New exports: `localInstructions`,
+  `PAYING_HERE`.
+- Identity batch with `depuis`: at most 20 lines per call, as on the hosted server; the API refuses more (400
+  `lot_invalide`, nothing charged).
+- Dependencies: `viem` 2.58.10 (it pins `ws` 8.23.1, the version the hosted server uses; 2.57.1 pinned `ws` 8.21.0),
+  `cross-spawn` 7.1.2 within the MCP SDK's range. `npm audit`: no vulnerability.
+
 ## 0.2.0 (2026-11-21)
 
 A local server whose tools are defined in this repository and call the Sirenic REST API themselves. 0.1.0 forwarded
