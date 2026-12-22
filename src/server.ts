@@ -18,7 +18,7 @@ import { englishReason } from "./analyser-reasons.js";
 import { requeteDeLOutil } from "./appel-outil.js";
 import { readArguments } from "./arguments.js";
 import { catalogueFromSnapshot, refreshCatalogue, withoutPaymentArguments, type Catalogue, type ServedTool } from "./catalogue.js";
-import type { Config } from "./config.js";
+import { CAP_PER_SESSION_VARIABLES, type Config } from "./config.js";
 import { packageError } from "./errors.js";
 import { formatUsd } from "./money.js";
 import type { RemoteServer } from "./remote.js";
@@ -115,7 +115,7 @@ export class SirenicServer {
     this.wallet = config.rail === "wallet" && config.walletKey ? new Wallet(config.walletKey, config.maxPerCall, config.maxPerSession) : undefined;
     this.server = new Server(
       { name: "sirenic", title: "Sirenic", version: PACKAGE_VERSION },
-      { capabilities: { tools: {} }, ...(catalogue.instructions ? { instructions: catalogue.instructions } : {}) },
+      { capabilities: { tools: {} }, instructions: catalogue.instructions },
     );
     this.server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: this.catalogue.tools }));
     this.server.setRequestHandler(CallToolRequestSchema, async (request, extra) =>
@@ -195,8 +195,12 @@ export class SirenicServer {
       const priceText = decision.price !== undefined ? formatUsd(decision.price) : "unreadable";
       const reserved = this.wallet.reserved;
       const inFlight = reserved > 0n ? ` and ${formatUsd(reserved)} is held by calls in progress` : "";
-      const message =
-        decision.scope === "call"
+      // Above both caps: raising the cap per call alone would be refused a second time (kopko13/sirenic#661).
+      const aboveBoth = decision.scope === "call" && decision.price !== undefined && decision.price > config.maxPerSession;
+      const [sessionVariable, sessionAlias] = CAP_PER_SESSION_VARIABLES;
+      const message = aboveBoth
+        ? `The quote is ${priceText}, above the cap of ${formatUsd(config.maxPerCall)} per call and above the session cap of ${formatUsd(config.maxPerSession)}. Nothing was signed. To pay it, raise both ${decision.variable} (or ${decision.alias}) and ${sessionVariable} (or ${sessionAlias}) in this MCP server's environment and restart it.`
+        : decision.scope === "call"
           ? `The quote is ${priceText}, above the cap of ${formatUsd(config.maxPerCall)} per call. Nothing was signed. To pay it, raise ${decision.variable} (or ${decision.alias}) in this MCP server's environment and restart it.`
           : `The quote is ${priceText} and ${formatUsd(this.wallet.spent)} of the ${formatUsd(config.maxPerSession)} session cap is already spent${inFlight}. Nothing was signed. To go on, raise ${decision.variable} (or ${decision.alias}) and restart this MCP server.`;
       return packageError("plafond_depasse", message, {
@@ -205,6 +209,7 @@ export class SirenicServer {
         session_spent_usd: formatUsd(this.wallet.spent),
         ...(reserved > 0n ? { session_reserved_usd: formatUsd(reserved) } : {}),
         variable: decision.variable,
+        ...(aboveBoth ? { session_cap_usd: formatUsd(config.maxPerSession), also_raise: sessionVariable } : {}),
       });
     }
 

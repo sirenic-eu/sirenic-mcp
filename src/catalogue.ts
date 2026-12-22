@@ -27,6 +27,39 @@ import type { Snapshot } from "./snapshot.js";
 /** The arguments the package owns: never exposed to the model, never forwarded from it. */
 export const PAYMENT_ARGUMENTS = ["x_payment", "api_key"] as const;
 
+/**
+ * How this package pays, said to the model in place of the hosted server's paragraph on paying: that one names the two
+ * payment arguments of the hosted tools, which this package removes from every schema. Here the package pays, with what
+ * its environment holds (config.ts), never with a tool argument.
+ */
+export const PAYING_HERE =
+  "Paying: this server pays each paid call itself, with what its environment holds, never with a tool argument. " +
+  "SIRENIC_API_KEY (a Sirenic API key) pays from the free monthly quota of a verified account, then from prepaid credits; a key's daily spending cap, set in the account, answers plafond_cle_atteint (HTTP 429) beyond it, nothing charged. " +
+  "SIRENIC_WALLET_KEY (a local x402 wallet) signs a USDC payment on Base for the quote the API returns, under SIRENIC_MAX_PER_CALL and SIRENIC_MAX_PER_SESSION. " +
+  "When both are set, the key pays and the wallet is never used. " +
+  "With neither, a paid tool returns payment_required: true, its price, the quote, a hint and, when offered, free_tier (the free API key offer), and nothing is charged. " +
+  "A call reserved to identified Sirenic accounts (a dirigeant target of a watchlist, legal deeds) needs SIRENIC_API_KEY.";
+
+/**
+ * The instructions this server gives: the hosted server's, its paragraph on the payment arguments (any paragraph that names
+ * `x_payment` or `api_key`) replaced by PAYING_HERE, at its place; PAYING_HERE at the end when the hosted text has none.
+ */
+export function localInstructions(hosted: string | undefined): string {
+  const kept: string[] = [];
+  let placed = false;
+  for (const paragraph of (hosted ?? "").split(/\n{2,}/)) {
+    if (paragraph.trim() === "") continue;
+    if (/\b(?:x_payment|api_key)\b/.test(paragraph)) {
+      if (!placed) kept.push(PAYING_HERE);
+      placed = true;
+      continue;
+    }
+    kept.push(paragraph);
+  }
+  if (!placed) kept.push(PAYING_HERE);
+  return kept.join("\n\n");
+}
+
 /** A tool the local server serves: its definition as listed, and what a call needs. */
 export interface ServedTool {
   /** As listed to the client (payment parameters removed). */
@@ -51,8 +84,9 @@ export interface Catalogue {
   snapshotDate: string;
   /** serverInfo.version of the server the snapshot was read from. */
   serverVersion: string;
-  /** The server's instructions (citation rule). */
-  instructions?: string;
+  /** The instructions served: the hosted server's (citation rule, tool families, reading results), with this package's
+   *  own paragraph on paying (localInstructions). */
+  instructions: string;
   /** Whether the list was brought up to date from the hosted tools/list at startup. */
   refreshed: boolean;
 }
@@ -134,7 +168,7 @@ export function catalogueFromSnapshot(snapshot: Snapshot): Catalogue {
     excluded,
     snapshotDate: snapshot.generated_at,
     serverVersion: snapshot.server.version,
-    ...(snapshot.instructions ? { instructions: snapshot.instructions } : {}),
+    instructions: localInstructions(snapshot.instructions),
     refreshed: false,
   };
 }
@@ -197,7 +231,7 @@ export function refreshCatalogue(catalogue: Catalogue, remote: RemoteList): { ca
       ...catalogue,
       tools,
       byName,
-      ...(remote.instructions ? { instructions: remote.instructions } : {}),
+      ...(remote.instructions ? { instructions: localInstructions(remote.instructions) } : {}),
       refreshed: true,
     },
     notes,

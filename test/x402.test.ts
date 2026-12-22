@@ -34,9 +34,17 @@ afterEach(async () => {
 const signedOf = (q: ApiRequest): string | undefined => q.headers["payment-signature"];
 
 /** The API: the recorded quote without payment, then `paid(n)` for the n-th signed request. */
-function api(quote: "search_french_companies" | "get_french_company_default_risk", paid: (n: number) => ApiReply | Promise<ApiReply>) {
+function api(quote: "search_french_companies" | "get_french_company_default_risk" | (() => ApiReply), paid: (n: number) => ApiReply | Promise<ApiReply>) {
   let n = 0;
-  return { onRequest: (q: ApiRequest): ApiReply | Promise<ApiReply> => (signedOf(q) ? paid(++n) : quoteReply(quote)) };
+  return { onRequest: (q: ApiRequest): ApiReply | Promise<ApiReply> => (signedOf(q) ? paid(++n) : typeof quote === "function" ? quote() : quoteReply(quote)) };
+}
+
+/** The recorded $0.10 quote at another amount (atomic USDC): the shape the API serves, the price of a dearer route. */
+function quoteOfAmount(amount: string): ApiReply {
+  const quote = recordedQuote("get_french_company_default_risk");
+  const dearer = { ...quote, accepts: quote.accepts.map((option) => ({ ...option, amount })) };
+  const reply = quoteReply("get_french_company_default_risk");
+  return { ...reply, headers: { "payment-required": Buffer.from(JSON.stringify(dearer)).toString("base64") } };
 }
 
 describe("x402 rail", () => {
@@ -93,6 +101,34 @@ describe("x402 rail", () => {
     expect(r.isError).toBe(false);
     expect(t.local.spent).toBe(100000n);
     expect(decodePaymentSignatureHeader(signedOf(t.api.requests[1]!)!).accepted.amount).toBe(recordedQuote("get_french_company_default_risk").accepts[0]!.amount);
+  });
+
+  it("a $0.90 quote is above both default caps: the refusal names both variables, so that raising the first is not refused a second time", async () => {
+    const t = await localServer({ SIRENIC_WALLET_KEY: KEY }, api(() => quoteOfAmount("900000"), () => dataReply()));
+    close = t.close;
+    const r = resultOf(await t.client.callTool(RISK));
+    expect(r).toMatchObject({ error: "plafond_depasse", price_usd: "$0.90", cap_usd: "$0.05", variable: "SIRENIC_MAX_PAR_APPEL", session_cap_usd: "$0.50", also_raise: "SIRENIC_MAX_PAR_SESSION" });
+    for (const word of ["SIRENIC_MAX_PAR_APPEL", "SIRENIC_MAX_PER_CALL", "SIRENIC_MAX_PAR_SESSION", "SIRENIC_MAX_PER_SESSION", "$0.50"]) expect(r.message).toContain(word);
+    expect(t.api.requests.length).toBe(1);
+    expect(t.local.spent).toBe(0n);
+  });
+
+  it("a quote above the cap per call only: the session cap is not named, there is nothing to raise there", async () => {
+    const t = await localServer({ SIRENIC_WALLET_KEY: KEY }, api("get_french_company_default_risk", () => dataReply()));
+    close = t.close;
+    const r = resultOf(await t.client.callTool(RISK));
+    expect(r).not.toHaveProperty("also_raise");
+    expect(r).not.toHaveProperty("session_cap_usd");
+    expect(r.message).not.toContain("SIRENIC_MAX_PAR_SESSION");
+  });
+
+  it("a $2.00 quote under $3 caps is signed: the x402 library's own $1 default per payment does not bind", async () => {
+    const t = await localServer({ SIRENIC_WALLET_KEY: KEY, SIRENIC_MAX_PAR_APPEL: "3", SIRENIC_MAX_PAR_SESSION: "3" }, api(() => quoteOfAmount("2000000"), () => dataReply()));
+    close = t.close;
+    const r = await t.client.callTool(RISK);
+    expect(r.isError).toBe(false);
+    expect(t.local.spent).toBe(2000000n);
+    expect(decodePaymentSignatureHeader(signedOf(t.api.requests[1]!)!).accepted.amount).toBe("2000000");
   });
 
   it("the session cap: three $0.002 calls under a $0.005 session cap, the third is refused with SIRENIC_MAX_PAR_SESSION", async () => {
