@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1 (unreleased)
+## 0.2.1 (2026-12-22)
 
 - Snapshot read again from the Sirenic server: 121 tools. 0.2.0 withdrew 16 tools at startup, because their input schema
   had changed on the server since its snapshot of 2026-11-21, and named two it could not serve: 103 tools were left.
