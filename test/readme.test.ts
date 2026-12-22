@@ -36,10 +36,13 @@ describe("README", () => {
     expect(priceLabel(byName.get("get_french_company_file")!)).toBe("from $0.01 up to $0.35 (blocks chosen per call)");
     expect(README).toContain("| `create_surveillance_watch` | Create a company watch | from $0.05 (30 days) up to $0.50 (365 days) per entity |");
     expect(README).toContain("| `get_french_company_file` | French company file (choose blocks) | from $0.01 up to $0.35 (blocks chosen per call) |");
-    // every route whose _meta states a maximum is shown with it
+    // a maximum equal to the base is one figure, never "from $0.03 up to $0.03"
+    expect(priceLabel(byName.get("get_french_company_identity_batch")!)).toBe("$0.03 per entity");
+    expect(README).not.toMatch(/from (\$[0-9.]+) up to \1 /);
+    // every route whose _meta states a maximum above its base is shown with it
     const single = SNAPSHOT.tools.filter((t) => {
       const routes = Object.values(routePrices(t) ?? {});
-      return routes.some((r) => r.prix_max !== undefined) && !priceLabel(t).includes("up to");
+      return routes.some((r) => r.prix_max !== undefined && r.prix_max !== r.prix) && !priceLabel(t).includes("up to");
     });
     expect(single.map((t) => t.name)).toEqual([]);
   });

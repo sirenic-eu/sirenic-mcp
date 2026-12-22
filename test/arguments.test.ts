@@ -42,9 +42,10 @@ const SHAPES = {
   union: {
     forme: z.union([z.object({ a: z.string() }), z.object({ a: z.string(), b: z.string() })]),
   },
-  // a case-insensitive identifier, as the hosted Romanian, Swiss or Irish tools write theirs: the served pattern loses /i
+  // an identifier that takes either case, as the hosted Romanian, Swiss or Irish tools write theirs since 0.2.1: a
+  // character class, which the served pattern keeps (a regex flag, which it lost, is refused on the hosted side)
   casse: {
-    cui: z.string().regex(/^RO\d{2,10}$/i),
+    cui: z.string().regex(/^[Rr][Oo]\d{2,10}$/),
   },
 } as const;
 
@@ -149,9 +150,10 @@ describe("Q4 A: the arguments read with the hosted server's semantics", () => {
     expect(!missing.ok && missing.reason).toBe("siren: required");
   });
 
-  it("the one deliberate difference: a value that fits a pattern only in another case is let through (the API judges it)", () => {
+  it("a pattern is read as written (0.2.1): a value that fits it only in another case is refused, as the hosted server refuses it", () => {
     const schema = { type: "object", properties: { pays: { type: "string", pattern: "^[A-Z]{2}$" } }, required: ["pays"] };
-    expect(readArguments(schema, { pays: "fr" })).toEqual({ ok: true, value: { pays: "fr" } });
+    expect(readArguments(schema, { pays: "fr" })).toEqual({ ok: false, reason: "pays: does not match the expected pattern" });
+    expect(readArguments(schema, { pays: "FR" })).toEqual({ ok: true, value: { pays: "FR" } });
     expect(readArguments(schema, { pays: "FRA" }).ok).toBe(false);
   });
 

@@ -7,9 +7,9 @@
  *   - a missing optional property with a `default` takes it; a URL comes out as zod 4 gives it (blanks at both ends and
  *     tabs and line breaks removed); of two union options, the first that accepts the value gives the output;
  *   - a value of the wrong type, out of its bounds or outside its enum is refused, naming the argument, never its value.
- * One deliberate difference: a served `pattern` has lost the flags of the zod regex (the hosted server matches some
- * identifiers case-insensitively, and JSON Schema cannot say so), so a value that matches only case-insensitively is let
- * through and the API judges it (an invalid value is answered 400 and never charged).
+ * A served `pattern` is read as written: since 0.2.1 the hosted schemas carry no regex flag (an identifier that takes either
+ * case says so by a character class, `[Rr][Oo]`), so a value the hosted server refuses is refused here too. 0.2.0 retried a
+ * pattern case-insensitively, the served one having lost the hosted server's flag.
  *
  * Seventeen JSON Schema keywords are known (KNOWN_KEYWORDS, a closed list: the ones the served schemas use, measured on
  * the snapshot). A schema with any other keyword is not interpreted: its tool is not served (catalogue.ts names it at
@@ -132,7 +132,7 @@ function label(path: string): string {
 function readString(schema: Schema, value: string, path: string): Reading {
   if (isBound(schema.minLength) && value.length < (schema.minLength as number)) return fail(`${label(path)}: shorter than ${String(schema.minLength)} characters`);
   if (isBound(schema.maxLength) && value.length > (schema.maxLength as number)) return fail(`${label(path)}: longer than ${String(schema.maxLength)} characters`);
-  if (typeof schema.pattern === "string" && !new RegExp(schema.pattern).test(value) && !new RegExp(schema.pattern, "i").test(value)) {
+  if (typeof schema.pattern === "string" && !new RegExp(schema.pattern).test(value)) {
     return fail(`${label(path)}: does not match the expected pattern`);
   }
   if (schema.format === "uri") {

@@ -115,7 +115,7 @@ export class SirenicServer {
     this.wallet = config.rail === "wallet" && config.walletKey ? new Wallet(config.walletKey, config.maxPerCall, config.maxPerSession) : undefined;
     this.server = new Server(
       { name: "sirenic", title: "Sirenic", version: PACKAGE_VERSION },
-      { capabilities: { tools: {} }, ...(catalogue.instructions ? { instructions: catalogue.instructions } : {}) },
+      { capabilities: { tools: {} }, instructions: catalogue.instructions },
     );
     this.server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: this.catalogue.tools }));
     this.server.setRequestHandler(CallToolRequestSchema, async (request, extra) =>

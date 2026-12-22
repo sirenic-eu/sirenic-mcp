@@ -17,7 +17,8 @@ function tierOf(rule: PriceRule | undefined, amount: bigint): string {
 /**
  * A tool's price as the server states it in `_meta`: one figure, a range, "per entity", or free. A price that depends
  * on a parameter (a watch's duration, a file's blocks) is never shown as one figure: "from" its base "up to" the
- * maximum the server states (`prix_max`).
+ * maximum the server states (`prix_max`). A maximum equal to the base (the identity batch with or without `depuis`, since
+ * 0.2.1) is one figure: nothing depends on the parameter.
  */
 export function priceLabel(tool: Tool): string {
   const prices = routePrices(tool);
@@ -30,7 +31,7 @@ export function priceLabel(tool: Tool): string {
   const low = (lows as bigint[]).reduce((a, b) => (b < a ? b : a));
   const high = (highs as bigint[]).reduce((a, b) => (b > a ? b : a));
   const perEntity = routes.every((r) => r.par === "entite") ? " per entity" : "";
-  if (routes.some((r) => r.prix_max !== undefined)) {
+  if (routes.some((r) => r.prix_max !== undefined) && low !== high) {
     const rule = routes.length === 1 ? routes[0]!.regle : undefined;
     const blocks = rule?.selon === "blocs" ? " (blocks chosen per call)" : "";
     return `from ${formatUsd(low)}${tierOf(rule, low)} up to ${formatUsd(high)}${tierOf(rule, high)}${perEntity}${blocks}`;
