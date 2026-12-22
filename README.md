@@ -274,6 +274,11 @@ A `Dockerfile` is provided for MCP catalogues that build servers from source (Gl
 this repository (job `docker`, which also starts the image) and by the catalogue itself: the maintainers do not build
 it on their own machines.
 
+## Open data pages by Sirenic
+
+- [Business failures and creations by département](https://sirenic.eu/barometre): daily barometer from the BODACC and the INSEE Sirene register, free JSON at `/v1/barometre`.
+- [Industry radar](https://sirenic.eu/radar/industrie): factory and warehouse permits (paid), company by company, each month.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Data licences are those of each register, cited in every response.
