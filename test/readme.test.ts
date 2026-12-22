@@ -33,9 +33,9 @@ describe("README", () => {
     const byName = new Map(SNAPSHOT.tools.map((t) => [t.name, t]));
     expect(priceLabel(byName.get("create_surveillance_watch")!)).toBe("from $0.05 (30 days) up to $0.50 (365 days) per entity");
     expect(priceLabel(byName.get("renew_surveillance_watch")!)).toBe("from $0.05 (30 days) up to $0.50 (365 days) per entity");
-    expect(priceLabel(byName.get("get_french_company_file")!)).toBe("from $0.005 up to $0.35 (blocks chosen per call)");
+    expect(priceLabel(byName.get("get_french_company_file")!)).toBe("from $0.01 up to $0.35 (blocks chosen per call)");
     expect(README).toContain("| `create_surveillance_watch` | Create a company watch | from $0.05 (30 days) up to $0.50 (365 days) per entity |");
-    expect(README).toContain("| `get_french_company_file` | French company file (choose blocks) | from $0.005 up to $0.35 (blocks chosen per call) |");
+    expect(README).toContain("| `get_french_company_file` | French company file (choose blocks) | from $0.01 up to $0.35 (blocks chosen per call) |");
     // every route whose _meta states a maximum is shown with it
     const single = SNAPSHOT.tools.filter((t) => {
       const routes = Object.values(routePrices(t) ?? {});

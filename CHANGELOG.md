@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.1 (unreleased)
+
+- Snapshot read again from the Sirenic server: 121 tools. 0.2.0 withdrew 16 tools at startup, because their input schema
+  had changed on the server since its snapshot of 2026-11-21, and named two it could not serve: 103 tools were left.
+  `list_french_industrial_building_permits` and `get_french_building_permit` are new.
+- The prices of the README and of the tools are the ones served since 23 November 2026. Seven changed:
+  `get_french_company_profile` $0.01, `get_french_company_financials` $0.03, `get_french_company_kyb_file` $0.90,
+  `get_french_company_kyb_batch` $0.63 per entity, `get_french_company_pdf_report` $2.00,
+  `get_french_company_identity_batch` $0.03 per entity, `get_french_company_file` from $0.01. The amount signed always was
+  the quote the API returned, under the caps: only the displayed figures were out of date.
+- `plafond_depasse`: a quote above both caps now names both variables to raise, with `session_cap_usd` and `also_raise` in
+  the answer. It named the cap per call only, so a client that raised it was refused a second time by the session cap.
+- The caps keep their defaults ($0.05 per call, $0.50 per session).
+
 ## 0.2.0 (2026-11-21)
 
 A local server whose tools are defined in this repository and call the Sirenic REST API themselves. 0.1.0 forwarded
