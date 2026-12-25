@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-22T14:19:19.982Z",
+  "generated_at": "2026-12-25T03:45:22.870Z",
   "source": "https://api.sirenic.eu/mcp",
   "server": {
     "name": "sirenic",
-    "version": "1.2.1"
+    "version": "1.3.0"
   },
-  "instructions": "When you report a result, cite its `citation` verbatim.\n\nTool families, by name pattern: French companies (*french*, search_bodacc_*): keyed by the 9-digit SIREN (French associations by their RNA number, W + 9 characters): search and query, identity, profile, officers, financials, scores and risk, KYB, intelligence report, BODACC, court decisions, public procurement, batches; European companies (*european*, get_<country>_company_*, list_<country>_company_*, get_<country>_beneficial_owners, get_<country>_insider_transactions): search_european_companies and get_european_company_profile across the covered countries, then the national tools for depth: officers, owners, accounts and filings, insolvency, events, procurement; other checks (verify_*, validate_*, screen_*, prepare_*, *_eu_*, get_company_*): IBAN and bank, EU VAT number, sanctions lists, invoice files and e-invoicing, EU procurement awards and financial authorisations, licences, procurement competitors; surveillance watches (*_surveillance_watch): create, get, renew and stop; free helpers (suggest_company_names, detect_company_identifiers): name suggestions and identifier detection. The PDF tools return a base64 PDF. Each description states what a call returns and, for a paid tool, its price (also in the tool's _meta). Errors are never charged: a register or database outage returns 503 with the code naming it (amont_indisponible, base_indisponible).\n\nPaying: every paid tool takes two optional arguments. api_key: a Sirenic API key (srn_live_…) pays with prepaid credits instead of x402, with no wallet needed; get one at https://api.sirenic.eu/compte?utm_source=api&utm_campaign=mcp. It is ignored when x_payment is provided (the signed payment wins). On insufficient balance the tool returns a credits error, not an x402 quote. Each key has a daily spending cap (Paris time, 100 EUR unless set from 1 to 2000 EUR in the account): a call that would exceed it returns the plafond_cle_atteint error (HTTP 429), nothing charged, until midnight Paris time. x_payment: a signed x402 PAYMENT-SIGNATURE header value. With neither argument, a paid tool returns payment_required: true, a quote ({x402Version, accepts[]}, each entry with scheme, network, amount, asset and payTo; USDC and EURC options at the same numeric amount), a hint and, when offered, free_tier (the free API key offer): sign one accepts entry and call the tool again with x_payment.\n\nReading results: resultat is the endpoint's JSON response when payment_required is false. Paid responses carry `source`, `disclaimer` and an Ed25519 signature, and every paid JSON response carries a `provenance` array (all tools since 2026-09-06): one entry per block served, with the official register, licence, version, `empreinte_sha256` (full snapshots), `as_of` date and `precision_as_of` (what that date means), plus the common per-block envelope: `etat` in a closed list (servi, absence_mesuree, absence_non_conclusive, partiel, perime, indisponible, sans_objet), `motif` when unavailable, `age_jours` (only for publication or ingestion dates), `couverture` (complete / partielle / non_mesurable with its measure) and `confiance` in bands (faible / moyenne / forte, only where a measure grounds it, never averaged across blocks). Read the states before the numbers: an absence_non_conclusive, indisponible or partiel block is never « nothing to report »; only absence_mesuree asserts an absence. Register codes: GET /v1/provenance/registres ; states, closed lists and reading rules: GET /v1/lecture (both free). The PDF tools carry no JSON envelope (the PDF report prints it). A successful JSON tool call also returns its billing in structuredContent.facturation, and under the same key in its JSON text unless the body already has that key: {recu: {transaction, network, success} of the x402 settlement or null, debit (EUR charged to the API key) or null, quota_restant: {appels, valeur (EUR), lignes} left in the month's free tier or null}; absent when the call has none of them.",
+  "instructions": "When you report a result, cite its `citation` verbatim.\n\nTool families, by name pattern: French companies (*french*, search_bodacc_*): keyed by the 9-digit SIREN (French associations by their RNA number, W + 9 characters): search and query, identity, profile, officers, financials, scores and risk, KYB, intelligence report, BODACC, court decisions, public procurement, batches; European companies (*european*, get_<country>_company_*, list_<country>_company_*, get_<country>_beneficial_owners, get_<country>_insider_transactions): search_european_companies and get_european_company_profile across the covered countries, then the national tools for depth: officers, owners, accounts and filings, insolvency, events, procurement; other checks (verify_*, validate_*, screen_*, prepare_*, *_eu_*, get_company_*): IBAN and bank, EU VAT number, sanctions lists, invoice files and e-invoicing, EU procurement awards and financial authorisations, licences, procurement competitors; surveillance watches (*_surveillance_watch): create, get, renew and stop; free helpers (suggest_company_names, detect_company_identifiers): name suggestions and identifier detection. The PDF tools return a base64 PDF. Each description states what a call returns and, for a paid tool, its price (also in the tool's _meta). Errors are never charged: a register or database outage returns 503 with the code naming it (amont_indisponible, base_indisponible).\n\nPaying: every paid tool takes two optional arguments. api_key: a Sirenic API key (srn_live_…) pays with prepaid credits instead of x402, with no wallet needed; get one at https://api.sirenic.eu/compte?utm_source=api&utm_campaign=mcp. It is ignored when x_payment is provided (the signed payment wins). On insufficient balance the tool returns a credits error, not an x402 quote. Each key has a daily spending cap (Paris time, 100 EUR unless set from 1 to 2000 EUR in the account): a call that would exceed it returns the plafond_cle_atteint error (HTTP 429), nothing charged, until midnight Paris time. x_payment: a signed x402 PAYMENT-SIGNATURE header value. With neither argument, a paid tool returns payment_required: true, a quote ({x402Version, accepts[]}, each entry with scheme, network, amount, asset and payTo; USDC and EURC options at the same numeric amount), a hint and, when offered, free_tier (the free API key offer): sign one accepts entry and call the tool again with x_payment.\n\nReading results: resultat is the endpoint's JSON response when payment_required is false. Paid responses carry `source` and `disclaimer`; the Ed25519 signature is in the headers of the REST response, not in this result. Every paid JSON response carries a `provenance` array (all tools since 2026-09-06): one entry per block served, with the official register, licence, version, `empreinte_sha256` (full snapshots), `as_of` date and `precision_as_of` (what that date means), plus the common per-block envelope: `etat` in a closed list (servi, absence_mesuree, absence_non_conclusive, partiel, perime, indisponible, sans_objet), `motif` when unavailable, `age_jours` (only for publication or ingestion dates), `couverture` (complete / partielle / non_mesurable with its measure) and `confiance` in bands (faible / moyenne / forte, only where a measure grounds it, never averaged across blocks). One exception: /v1/intelligence/{siren} with vue=synthese serves its entries without the register name, `empreinte_sha256`, `age_jours` or the measure of `couverture`. Read the states before the numbers: an absence_non_conclusive, indisponible or partiel block is never « nothing to report »; only absence_mesuree asserts an absence. Register codes: GET /v1/provenance/registres ; states, closed lists and reading rules: GET /v1/lecture (both free). The PDF tools carry no JSON envelope (the PDF report prints it). A successful JSON tool call also returns its billing in structuredContent.facturation, and under the same key in its JSON text unless the body already has that key: {recu: {transaction, network, success} of the x402 settlement or null, debit (EUR charged to the API key) or null, quota_restant: {appels, valeur (EUR), lignes} left in the month's free tier or null}; absent when the call has none of them.",
   "tools": [
     {
       "name": "search_french_companies",
       "title": "Search French companies by name",
-      "description": "Use FIRST whenever a French company is mentioned by NAME without an identifier. French company search and company lookup by name or SIREN in the official French company registry (INSEE Sirene / INPI RNE data). Returns the top 10 matches, each with a score_confiance (0-1 match confidence) and a correspondance_nom, which together help pick among homonyms; total_results counts every match (tronque: true beyond the 10 served, note_troncature when it is a lower bound). Order: match level first, served as correspondance_nom (exacte: the name, the official name in the French search, equals q once the legal forms written for the result's country are removed at either end of both, never the last word, for the countries of the closed list of written legal forms, a GLEIF result from any other country keeping its whole name; mots_entiers: every remaining word of q is a word of the name; ressemblance: the rest, an acronym or other-field hit included; null if q is a SIREN, SIRET or the result's national ID, or no name is served), then an internal ranking score, not score_confiance (European search: score_confiance before its cap at 1 and its rounding; French search: the similarity of the name, usual name and acronym, plus 0.05 for an active company, the name and acronym only in the real-time fallback); ties: by SIREN in the French search, one country in turn in the European search (rank by national ID within each country, then country code). etages_abandonnes is always present: an empty array means the top 10 is complete; a non-empty one (with resultats_partiels: true) means the local index was degraded and the real-time fallback failed, so the list is partial: retry in a few seconds. If aucune_correspondance_fiable is true, no result resembles the name you asked for (best confidence < 0.5): do NOT treat the top hit as the company; check the spelling or retry. In the local index, typo tolerance only covers active companies under full disclosure: a ceased company, or one under partial disclosure, is found there by its exact name, its beginning or all its words. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a name search leaves out a unit not proven to be a legal person, uncounted (total_results lowered); a SIREN or SIRET search serves it with denomination null, counted in ecartes.diffusion_partielle. Paid via x402 ($0.002 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Use FIRST whenever a French company is mentioned by NAME without an identifier. French company search and company lookup by name or SIREN in the official French company registry (INSEE Sirene data). Returns the top 10 matches, each with a score_confiance (0-1 match confidence) and a correspondance_nom, which together help pick among homonyms; total_results counts every match (tronque: true beyond the 10 served, note_troncature when it is a lower bound). Order: match level first, served as correspondance_nom (exacte: the name, the official name in the French search, equals q once the legal forms written for the result's country are removed at either end of both, never the last word, for the countries of the closed list of written legal forms, a GLEIF result from any other country keeping its whole name; mots_entiers: every remaining word of q is a word of the name; ressemblance: the rest, an acronym or other-field hit included; null if q is a SIREN, SIRET or the result's national ID, or no name is served), then an internal ranking score, not score_confiance (European search: score_confiance before its cap at 1 and its rounding; French search: the similarity of the name, usual name and acronym, plus 0.05 for an active company, the name and acronym only in the real-time fallback); ties: by SIREN in the French search, one country in turn in the European search (rank by national ID within each country, then country code). nom_commercial: trade name matched and judged; official names first at equal level. etages_abandonnes is always present: an empty array means the top 10 is complete; a non-empty one (with resultats_partiels: true) means the local index was degraded and the real-time fallback failed, so the list is partial: retry in a few seconds. If aucune_correspondance_fiable is true, no result resembles the name you asked for (best confidence < 0.5): do NOT treat the top hit as the company; check the spelling or retry. In the local index, typo tolerance only covers active companies under full disclosure: a ceased company, or one under partial disclosure, is found there by its exact name, its beginning or all its words. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a name search leaves out a unit not proven to be a legal person, uncounted (total_results lowered); a SIREN or SIRET search serves it with denomination null, counted in ecartes.diffusion_partielle. Paid via x402 ($0.002 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -204,7 +204,7 @@
     {
       "name": "list_french_company_establishments",
       "title": "French company establishments (SIRET)",
-      "description": "List all establishments (SIRET) of a French company: branches and addresses with open/closed status, from the official French company registry. Paid via x402 ($0.003 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "List the establishments (SIRET) of a French company, 2000 at most, head office first: branches and addresses with open/closed status, from the official French company registry. Paid via x402 ($0.003 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -299,7 +299,7 @@
     {
       "name": "prepare_french_einvoicing_recipient",
       "title": "Prepare French e-invoicing recipient",
-      "description": "Use when you need to PREPARE a compliant French e-invoice for a company (invoice header, VAT number, addressing) rather than decide whether paying it is safe; for the full verify-the-supplier-before-payment verdict, IBAN included, call prepare_french_invoice_file. The French e-invoicing mandate applies from 1 September 2026: receiving becomes obligatory for every VAT-liable company on that date, issuing is phased (large and mid-sized companies 1 September 2026, SMEs and micro-enterprises 1 September 2027; art. 91 of the 2024 Finance Act). Returns legal name & form, active/ceased status, computed intra-EU VAT number (+ VIES-check pointer), establishments (SIRET) with addresses, NAF code (with its nomenclature, NAF 2025 code and status) and indicative send/receive obligation dates from the INSEE size category. The response is Ed25519-signed and carries provenance[] (one entry per block served, with the official register, its licence and its as_of date), so the preparation is auditable offline. Preparation only: Sirenic is not an accredited platform (PDP), does not access the central directory and never issues, transmits or routes invoices, nor confirms PPF/PDP registration. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a unit not proven to be a legal person has destinataire.denomination null, uncounted; destinataire.information states the partial diffusion. Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Use when you need to PREPARE a compliant French e-invoice for a company (invoice header, VAT number, addressing) rather than decide whether paying it is safe; for the full verify-the-supplier-before-payment verdict, IBAN included, call prepare_french_invoice_file. The French e-invoicing mandate applies from 1 September 2026: receiving becomes obligatory for every VAT-liable company on that date, issuing is phased (large and mid-sized companies 1 September 2026, SMEs and micro-enterprises 1 September 2027; art. 91 of the 2024 Finance Act). Returns legal name & form, active/ceased status, computed intra-EU VAT number (+ VIES-check pointer), establishments (SIRET) with addresses, NAF code (with its nomenclature, NAF 2025 code and status) and indicative send/receive obligation dates from the INSEE size category. The response carries provenance[] (one entry per block served, with the official register, its licence and its as_of date), so each block of the preparation is traceable to its source. Preparation only: Sirenic is not an accredited platform (PDP), does not access the central directory and never issues, transmits or routes invoices, nor confirms PPF/PDP registration. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a unit not proven to be a legal person has destinataire.denomination null, uncounted; destinataire.information states the partial diffusion. Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -904,7 +904,7 @@
     {
       "name": "get_french_company_capital",
       "title": "French company share capital",
-      "description": "Ownership / share capital structure of a French company, extracted by AI from the latest PUBLIC articles of association filed at the INPI registry: share capital, legal form, shareholders (CORPORATE holders named with role and ownership %, natural persons COUNTED with their % and never named since 2026-09-19 in associes_personnes_physiques and detenu_par_personnes_physiques_pct, under GDPR and CJEU C-798/24), notable clauses, with confidence and the source document. Reconstructed from public filed deeds: NOT a beneficial-ownership register (RBE) or a beneficial-owner identification. A SIREN of a unit the INSEE publishes partially (a sole trader who objected to the publication of their data) that is not proven to be a legal person returns 404 diffusion_partielle, not charged: its articles carry the person and their extraction is not served. Paid via x402 ($0.35 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Ownership / share capital structure of a French company, extracted by AI from the latest PUBLIC articles of association filed at the INPI: share capital, legal form, shareholders (CORPORATE holders named with role and ownership %, natural persons COUNTED with their % and never named since 2026-09-19 in associes_personnes_physiques and detenu_par_personnes_physiques_pct, under GDPR and CJEU C-798/24), notable clauses (or why they were not checked), with confidence and the source document. NOT a beneficial-ownership register (RBE) or a beneficial-owner identification. A SIREN of a unit the INSEE publishes partially (a sole trader who objected to the publication of their data) that is not proven to be a legal person returns 404 diffusion_partielle, not charged: its articles carry the person and their extraction is not served. Paid via x402 ($0.35 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1844,7 +1844,7 @@
     {
       "name": "get_french_company_public_procurement",
       "title": "French public contracts won",
-      "description": "Public procurement in France: government contracts and tenders won by a French company (official DECP data), with buyers, amounts, dates, lot number when the subject states one, joint-holder count, and how to READ the amount: modalitesExecution tells whether it is a firm price or an ENVELOPE (call-off orders, subsequent contracts, optional tranches; 43% of contracts), and declared subcontracting with its amount tells what the holder does not keep. An amount covers the whole awarded contract or LOT over its full duration, excl. VAT; on a framework agreement it is a MAXIMUM CEILING, not spend (the total is split into ceilings vs firm commitments). Also CCAG, price type, advance and its rate, EU/French content ratios, amendment rank and dates, and the platform that published the record. Totals come as TWO BOUNDS: nombre_marches/montant_total count every published row (upper bound), nombre_marches_dedoublonne/montant_total_dedoublonne count one row per (buyer, notification date, amount, CPV) key (lower bound), as the same award is often published twice (two platforms, two establishments of the holder, repeated row, amendment); each row carries publication.statut (closed list) and its linked rows, and identifiant_partage flags a buyer id reused for distinct purchases. concentration_acheteurs gives, over the deduplicated publications with an identified buyer, the number of distinct buyers and the top buyer's share of publications (and of amounts when at least 80% carry one), with a closed status (base_etroite under 5 publications): a published-contracts fact, not a revenue share. Paid via x402 ($0.01 in USDC or EURC). Names are served for legal persons proven by their Sirene legal category only: a sole proprietorship, a group of natural persons or a category in doubt never has its name served and keeps its SIREN or SIRET, the omissions counted without identity in ecartes, over the entries the response serves (rule R1). A contract subject that names a person by a civility followed by a capital letter (M., Mme, Monsieur, Madame, Maître…) is served null, counted without identity in ecartes; the contract stays (rule R1). When you report a result, cite its `citation` verbatim.",
+      "description": "Public procurement in France: government contracts and tenders won by a French company (official DECP data), with buyers, amounts, dates, lot number when the subject states one, joint-holder count, and how to READ the amount: modalitesExecution tells whether it is a firm price or an ENVELOPE (call-off orders, subsequent contracts, optional tranches; 43% of contracts), and declared subcontracting with its amount tells what the holder does not keep. An amount covers the whole awarded contract or LOT over its full duration, excl. VAT; on a framework agreement it is a MAXIMUM CEILING, not spend (the total is split into ceilings vs firm commitments). Also CCAG, price type, advance and its rate, EU/French content ratios, amendment rank and dates, and the platform that published the record. Totals come as TWO BOUNDS: nombre_marches/montant_total count every published row (upper bound), nombre_marches_dedoublonne/montant_total_dedoublonne count one row per (buyer, notification date, amount, CPV) key (lower bound), as the same award is often published twice (two platforms, two establishments of the holder, repeated row, amendment); each row carries publication.statut (closed list) and its linked rows, and identifiant_partage flags a buyer id reused for distinct purchases. concentration_acheteurs gives, over the deduplicated publications with an identified buyer, the number of distinct buyers and the top buyer's share of publications (and of amounts when at least 80% carry one), with a closed status (base_etroite under 5 publications): a published-contracts fact, not a revenue share. Paid via x402 ($0.01 in USDC or EURC). Names are served for legal persons proven by their Sirene legal category only: a sole proprietorship, a group of natural persons or a category in doubt never has its name served and keeps its SIREN or SIRET, the omissions counted without identity in ecartes, over the entries the response serves (rule R1). A contract subject that names a person by a civility before a capital letter (M., Mme, Maître…, plurals included) is null, counted without identity in ecartes; the contract stays (rule R1). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1939,7 +1939,7 @@
     {
       "name": "find_expiring_french_public_contracts",
       "title": "Expiring French public contracts",
-      "description": "Tender anticipation for France: public contracts EXPIRING within a window (1-24 months, default 12): it surfaces opportunities BEFORE any notice is published. Filter by CPV prefix (45 = construction, 9091 = cleaning) and department. Returns buyer, incumbent holders, amounts, lot number when stated, whether the amount is a firm price or an ENVELOPE (call-off orders, subsequent contracts, optional tranches), declared subcontracting, framework-agreement flag (its amount is a MAXIMUM CEILING over the duration, not spend), estimated end dates (date_fin_estimee: notification + declared duration, amended where the historical DECP regime publishes it; duree_mois is the initial duration). From official DECP open data. Paid via x402 ($0.05 in USDC or EURC). Names are served for legal persons proven by their Sirene legal category only: a sole proprietorship, a group of natural persons or a category in doubt never has its name served and keeps its SIREN or SIRET, the omissions counted without identity in ecartes, over the entries the response serves (rule R1). A contract subject that names a person by a civility followed by a capital letter (M., Mme, Monsieur, Madame, Maître…) is served null, counted without identity in ecartes; the contract stays (rule R1). When you report a result, cite its `citation` verbatim.",
+      "description": "Tender anticipation for France: public contracts EXPIRING within a window (1-24 months, default 12): it surfaces opportunities BEFORE any notice is published. Filter by CPV prefix (45 = construction, 9091 = cleaning) and department. Returns buyer, incumbent holders, amounts, lot number when stated, whether the amount is a firm price or an ENVELOPE (call-off orders, subsequent contracts, optional tranches), declared subcontracting, framework-agreement flag (its amount is a MAXIMUM CEILING over the duration, not spend), estimated end dates (date_fin_estimee: notification + declared duration, amended where the historical DECP regime publishes it; duree_mois is the initial duration). From official DECP open data. Paid via x402 ($0.05 in USDC or EURC). Names are served for legal persons proven by their Sirene legal category only: a sole proprietorship, a group of natural persons or a category in doubt never has its name served and keeps its SIREN or SIRET, the omissions counted without identity in ecartes, over the entries the response serves (rule R1). A contract subject that names a person by a civility before a capital letter (M., Mme, Maître…, plurals included) is null, counted without identity in ecartes; the contract stays (rule R1). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2054,7 +2054,7 @@
     {
       "name": "get_french_public_buyer_profile",
       "title": "French public buyer profile",
-      "description": "Procurement profile of a French public buyer (by SIRET): contract volumes by year, top CPV segments, incumbent suppliers with their contracts expiring within 18 months, framework-agreement share, share of amounts that are envelopes rather than firm prices, share of contracts with declared subcontracting, share granting an advance, dominant CCAG and price type, publishing platform, average bids received per tender and median publication delay: the buying habits to know before a sourcing meeting. From official DECP open data. Paid via x402 ($0.02 in USDC or EURC). Names are served for legal persons proven by their Sirene legal category only: a sole proprietorship, a group of natural persons or a category in doubt never has its name served and keeps its SIREN or SIRET, the omissions counted without identity in ecartes, over the entries the response serves (rule R1). A contract subject that names a person by a civility followed by a capital letter (M., Mme, Monsieur, Madame, Maître…) is served null, counted without identity in ecartes; the contract stays (rule R1). When you report a result, cite its `citation` verbatim.",
+      "description": "Procurement profile of a French public buyer (by SIRET): contract volumes by year, top CPV segments, incumbent suppliers with their contracts expiring within 18 months, framework-agreement share, share of amounts that are envelopes rather than firm prices, share of contracts with declared subcontracting, share granting an advance, dominant CCAG and price type, publishing platform, average bids received per tender and median publication delay: the buying habits to know before a sourcing meeting. From official DECP open data. Paid via x402 ($0.02 in USDC or EURC). Names are served for legal persons proven by their Sirene legal category only: a sole proprietorship, a group of natural persons or a category in doubt never has its name served and keeps its SIREN or SIRET, the omissions counted without identity in ecartes, over the entries the response serves (rule R1). A contract subject that names a person by a civility before a capital letter (M., Mme, Maître…, plurals included) is null, counted without identity in ecartes; the contract stays (rule R1). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2360,8 +2360,8 @@
           },
           "id": {
             "type": "string",
-            "pattern": "^[A-Za-z0-9.-]{1,20}$",
-            "description": "National register identifier, e.g. 40003242722"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "National register identifier, in any form get_european_company_profile accepts, e.g. 40003242722"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -2461,7 +2461,7 @@
           },
           "id": {
             "type": "string",
-            "pattern": "^[A-Za-z0-9. -]{1,24}$",
+            "pattern": "^[A-Za-z0-9Α-Ωα-ωϵ.\\s_-]{1,24}$",
             "description": "National register identifier, e.g. 923609016. Spaces and up to 24 characters only for Belgium, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, Ireland, Latvia, Lithuania, Norway, Poland, Romania, Slovakia, Sweden, Switzerland and the United Kingdom; elsewhere letters, digits, dots and hyphens, up to 20. The VAT form only where it carries the register number (Belgium, Croatia, Czechia, Denmark, Finland, Latvia, Norway, Romania, Sweden and Switzerland); a VAT number that is another number (Estonia, Poland, Slovakia and the United Kingdom) is refused. 400 otherwise, not billed"
           },
           "x_payment": {
@@ -2742,8 +2742,8 @@
         "properties": {
           "company_number": {
             "type": "string",
-            "pattern": "^([0-9]{8}|[A-Za-z]{2}[0-9]{6}|[A-Za-z][0-9]{7})$",
-            "description": "Companies House company number, 8 characters incl. leading zeros, e.g. 00102498 or SC123456"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "UK company number (Companies House): 8 characters, digits or a two-letter prefix (SC, NI, OC…) then digits, or IP, 5 digits and R; leading zeros optional, spaces accepted, e.g. 00102498"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -2837,8 +2837,8 @@
         "properties": {
           "company_number": {
             "type": "string",
-            "pattern": "^([0-9]{8}|[A-Za-z]{2}[0-9]{6}|[A-Za-z][0-9]{7})$",
-            "description": "Companies House company number, 8 characters incl. leading zeros, e.g. 00102498 or SC123456"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "UK company number (Companies House): 8 characters, digits or a two-letter prefix (SC, NI, OC…) then digits, or IP, 5 digits and R; leading zeros optional, spaces accepted, e.g. 00102498"
           },
           "inclure_cesses": {
             "description": "Include ceased PSCs (with their ceased_on date). Default false.",
@@ -2939,8 +2939,8 @@
         "properties": {
           "company_number": {
             "type": "string",
-            "pattern": "^([0-9]{8}|[A-Za-z]{2}[0-9]{6}|[A-Za-z][0-9]{7})$",
-            "description": "Companies House company number, 8 characters incl. leading zeros, e.g. 00102498 or SC123456"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "UK company number (Companies House): 8 characters, digits or a two-letter prefix (SC, NI, OC…) then digits, or IP, 5 digits and R; leading zeros optional, spaces accepted, e.g. 00102498"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -3034,8 +3034,8 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^\\d{10}$",
-            "description": "10-digit Belgian enterprise number (KBO/BCE), e.g. 0403170701"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Belgian enterprise number (KBO/BCE): 10 digits; dots, spaces, BE prefix (VAT) and the former 9-digit form accepted, e.g. 0403199702"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -3129,8 +3129,8 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^\\d{10}$",
-            "description": "10-digit Belgian enterprise number (KBO/BCE)"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Belgian enterprise number (KBO/BCE): 10 digits; dots, spaces, BE prefix (VAT) and the former 9-digit form accepted, e.g. 0403199702"
           },
           "reference": {
             "type": "string",
@@ -3187,8 +3187,8 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^\\d{7}-\\d$",
-            "description": "Finnish Business ID (Y-tunnus), NNNNNNN-N, e.g. 0103396-3"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Finnish Business ID (Y-tunnus): 7 digits, hyphen, check digit; also accepted without the hyphen or as the VAT number (FI then the 8 digits), e.g. 0112038-9"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -3282,8 +3282,8 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^\\d{7}-\\d$",
-            "description": "Finnish Business ID (Y-tunnus), NNNNNNN-N"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Finnish Business ID (Y-tunnus): 7 digits, hyphen, check digit; also accepted without the hyphen or as the VAT number (FI then the 8 digits), e.g. 0112038-9"
           },
           "date_cloture": {
             "type": "string",
@@ -3383,8 +3383,8 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^\\d{9}$",
-            "description": "9-digit Norwegian organisasjonsnummer, no spaces, e.g. 923609016"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Norwegian organisasjonsnummer: 9 digits; spaces and the VAT form (NO, number, MVA) accepted, e.g. 923609016"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -3472,14 +3472,14 @@
     {
       "name": "get_norwegian_company_legal_events",
       "title": "Norwegian legal events",
-      "description": "Legal events of a Norwegian company from the official Enhetsregisteret (Brønnøysundregistrene, NLOD 2.0): bankruptcy (konkurs, with the date the register publishes), voluntary winding-up, compulsory winding-up / forced dissolution, and strike-off, plus the current flags, re-checked live at call time. A registered company with no event returns an explicit positive answer (aucun_evenement: true), asserted only when the record was live-verified, no flag is raised, it is not struck off and the journal is current. Coarser than the French BODACC: the Norwegian bankruptcy register is not public, so there is no ruling text, no court and no insolvency practitioner; `origine_date` tells a register-published date from a Sirenic observation date, and `date_au_plus_tard: true` marks a date that is only an upper bound (flag already raised when first observed: started on or before). 3-year window (the source's own republication limit), except a still-open procedure, whose opening is always served. Only legal persons are served: natural-person forms (ENK, PERS, TVAM), estates named after one (KBO, BO), any unrecognised form and a foreign branch or entity (NUF, UTLA) whose name does not end with a written legal-person form valid in its home country (followed at most by branch words), or recorded there as a sole proprietorship are refused. Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Legal events of a Norwegian company from the official Enhetsregisteret (Brønnøysundregistrene, NLOD 2.0): bankruptcy (konkurs, with the date the register publishes), voluntary winding-up, compulsory winding-up / forced dissolution, and strike-off, plus the current flags, re-checked live at call time. A registered company with no event returns an explicit positive answer (aucun_evenement: true), asserted only when the record was live-verified, no flag is raised, it is not struck off and the journal is current. Coarser than the French BODACC: the Norwegian bankruptcy register is not public, so there is no ruling text, no court and no insolvency practitioner; `origine_date` tells a register-published date from a Sirenic observation date, and `date_au_plus_tard: true` marks a date that is only an upper bound (flag already raised when first observed: started on or before). 3-year window (the source's own republication limit), except a still-open procedure, whose opening is always served. Only legal persons are served: natural-person forms (ENK, PERS, TVAM), estates named after one (KBO, BO), any unrecognised form and a foreign branch or entity (NUF, UTLA) whose name does not end with a written legal-person form valid in its home country (followed at most by branch words), or recorded there as a sole proprietorship are refused. Unknown number or current name under objection (GDPR art. 21) = 404 (no charge). Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^\\d{9}$",
-            "description": "9-digit Norwegian organisasjonsnummer, no spaces, e.g. 923609016"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Norwegian organisasjonsnummer: 9 digits; spaces and the VAT form (NO, number, MVA) accepted, e.g. 923609016"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -3567,14 +3567,14 @@
     {
       "name": "get_norwegian_company_officers",
       "title": "Norwegian company officers and board",
-      "description": "Officers and board of a Norwegian company from the official Enhetsregisteret (Brønnøysundregistrene, NLOD 2.0), refreshed daily from the national roles bulk: general manager, board chair, deputy chair, members and deputies (with who elected them: shareholder class or employees), fully liable partners with their liability share, general partner, holder, licensed auditor and accountant with their own orgnr and licence status, Norwegian representative of a foreign entity. Current mandates by default; inclure_anciens=true adds deregistered roles, both counts stay exact. organe and role are closed lists with the register's code and wording (GET /v1/lecture); no appointment or end dates exist in the source. GDPR: natural persons come with first name, last name, role and deceased flag only, never the birth date the register publishes. Legal persons only: sole proprietorships, estates, unknown forms and foreign branches or entities (NUF, UTLA) whose name does not end with a written legal-person form valid in its home country (followed at most by branch words), or recorded there as a sole proprietorship are refused (404, payment cancelled); an entity holding a role is judged the same way, and a mandate whose holder is not a served legal person is left out, without name or number, counted by reason in mandats_omis (GET /v1/lecture). A known legal person with no registered role gets aucun_mandat_inscrit: true. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Officers and board of a Norwegian company from the official Enhetsregisteret (Brønnøysundregistrene, NLOD 2.0), refreshed daily from the national roles bulk: general manager, board chair, deputy chair, members and deputies (with who elected them: shareholder class or employees), fully liable partners with their liability share, general partner, holder, licensed auditor and accountant with their own orgnr and licence status, Norwegian representative of a foreign entity. Current mandates by default; inclure_anciens=true adds deregistered roles, both counts stay exact. organe and role are closed lists with the register's code and wording (GET /v1/lecture); no appointment or end dates exist in the source. GDPR: natural persons come with first name, last name, role and deceased flag only, never the birth date the register publishes. Legal persons only: sole proprietorships, estates, unknown forms and foreign branches or entities (NUF, UTLA) whose name does not end with a written legal-person form valid in its home country (followed at most by branch words), or recorded there as a sole proprietorship are refused (404, payment cancelled); an entity holding a role is judged the same way, and a mandate whose holder is not a served legal person is left out, without name or number, counted by reason in mandats_omis (GET /v1/lecture). A known legal person with no registered role gets aucun_mandat_inscrit: true. Unknown number or current name under objection (GDPR art. 21) = 404 (no charge). Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^\\d{9}$",
-            "description": "9-digit Norwegian organisasjonsnummer, no spaces, e.g. 923609016"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Norwegian organisasjonsnummer: 9 digits; spaces and the VAT form (NO, number, MVA) accepted, e.g. 923609016"
           },
           "inclure_anciens": {
             "description": "true to add deregistered (historical) mandates; default lists current mandates only",
@@ -3669,14 +3669,14 @@
     {
       "name": "get_norwegian_company_local_units",
       "title": "Norwegian company local units (establishments)",
-      "description": "Local units (underenheter, the Norwegian equivalent of French SIRET establishments) of a Norwegian company from the official Enhetsregisteret (Brønnøysundregistrene, NLOD 2.0), refreshed daily from the national bulk: each unit's own 9-digit orgnr, name, main activity (NACE-NO), secondary and auxiliary activities, headcount as published (effectif_publie tells whether the register recorded one), location and postal addresses, registration, activity-start and ownership-change dates, VAT registration, plus the unit count and cumulative published headcount, largest first. The bulk holds only units still registered. Legal persons only (a sole proprietorship's units carry a person's name and are refused, and so are those of a foreign branch or entity (NUF, UTLA) whose name does not end with a written legal-person form valid in its home country (followed at most by branch words), or recorded there as a sole proprietorship; payment cancelled). A known legal person with no unit gets aucune_unite_locale: true. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Local units (underenheter, the Norwegian equivalent of French SIRET establishments) of a Norwegian company from the official Enhetsregisteret (Brønnøysundregistrene, NLOD 2.0), refreshed daily from the national bulk: each unit's own 9-digit orgnr, name, main activity (NACE-NO), secondary and auxiliary activities, headcount as published (effectif_publie tells whether the register recorded one), location and postal addresses, registration, activity-start and ownership-change dates, VAT registration, plus the unit count and cumulative published headcount, largest first. The bulk holds only units still registered. Legal persons only (a sole proprietorship's units carry a person's name and are refused, and so are those of a foreign branch or entity (NUF, UTLA) whose name does not end with a written legal-person form valid in its home country (followed at most by branch words), or recorded there as a sole proprietorship; payment cancelled). A known legal person with no unit gets aucune_unite_locale: true. Unknown number or current name under objection (GDPR art. 21) = 404 (no charge). Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^\\d{9}$",
-            "description": "9-digit Norwegian organisasjonsnummer, no spaces, e.g. 923609016"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Norwegian organisasjonsnummer: 9 digits; spaces and the VAT form (NO, number, MVA) accepted, e.g. 923609016"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -3770,8 +3770,8 @@
         "properties": {
           "company_number": {
             "type": "string",
-            "pattern": "^[A-Za-z0-9]{8}$",
-            "description": "8-character UK company number, leading zeros included (e.g. 10868035, SC540982)"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "UK company number (Companies House): 8 characters, digits or a two-letter prefix (SC, NI, OC…) then digits, or IP, 5 digits and R; leading zeros optional, spaces accepted, e.g. 00102498"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -3865,8 +3865,8 @@
         "properties": {
           "company_number": {
             "type": "string",
-            "pattern": "^([0-9]{8}|[A-Za-z]{2}[0-9]{6}|[A-Za-z][0-9]{7})$",
-            "description": "Companies House company number, 8 characters incl. leading zeros, e.g. 00102498 or SC123456"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "UK company number (Companies House): 8 characters, digits or a two-letter prefix (SC, NI, OC…) then digits, or IP, 5 digits and R; leading zeros optional, spaces accepted, e.g. 00102498"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -3960,8 +3960,8 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^\\d{8}$",
-            "description": "8-digit Danish CVR number, e.g. 41235292"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Danish CVR number: 8 digits; DK prefix (VAT) and spaces accepted, e.g. 24256790"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -4055,8 +4055,8 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^\\d{8}$",
-            "description": "8-digit Danish CVR number"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Danish CVR number: 8 digits; DK prefix (VAT) and spaces accepted, e.g. 24256790"
           },
           "date_cloture": {
             "type": "string",
@@ -4156,8 +4156,8 @@
         "properties": {
           "cvr": {
             "type": "string",
-            "pattern": "^\\d{8}$",
-            "description": "8-digit Danish CVR number, e.g. 24256790"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Danish CVR number: 8 digits; DK prefix (VAT) and spaces accepted, e.g. 24256790"
           },
           "inclure_anciens": {
             "description": "Also return ended mandates, each with its end date",
@@ -4261,8 +4261,8 @@
         "properties": {
           "ico": {
             "type": "string",
-            "pattern": "^\\d{8}$",
-            "description": "8-digit Slovak IČO, e.g. 36417475"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Slovak IČO: 8 digits, spaces accepted, e.g. 35763469"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -4356,8 +4356,8 @@
         "properties": {
           "ico": {
             "type": "string",
-            "pattern": "^\\d{8}$",
-            "description": "8-digit Slovak IČO, e.g. 36417475"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Slovak IČO: 8 digits, spaces accepted, e.g. 35763469"
           },
           "date_cloture": {
             "type": "string",
@@ -4473,8 +4473,8 @@
         "properties": {
           "company_number": {
             "type": "string",
-            "pattern": "^([0-9]{8}|[A-Za-z]{2}[0-9]{6}|[A-Za-z][0-9]{7})$",
-            "description": "Companies House company number, 8 characters incl. leading zeros, e.g. 00095407 or SC123456"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "UK company number (Companies House): 8 characters, digits or a two-letter prefix (SC, NI, OC…) then digits, or IP, 5 digits and R; leading zeros optional, spaces accepted, e.g. 00102498"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -4568,8 +4568,8 @@
         "properties": {
           "company_number": {
             "type": "string",
-            "pattern": "^([0-9]{8}|[A-Za-z]{2}[0-9]{6}|[A-Za-z][0-9]{7})$",
-            "description": "Companies House company number, 8 characters incl. leading zeros, e.g. 00095407 or SC123456"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "UK company number (Companies House): 8 characters, digits or a two-letter prefix (SC, NI, OC…) then digits, or IP, 5 digits and R; leading zeros optional, spaces accepted, e.g. 00102498"
           },
           "date_cloture": {
             "type": "string",
@@ -4669,8 +4669,8 @@
         "properties": {
           "regnr": {
             "type": "string",
-            "pattern": "^\\d{11}$",
-            "description": "11-digit Latvian registration number (Uzņēmumu reģistrs), e.g. 40003032065"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Latvian registration number: 11 digits; LV prefix (VAT) and spaces accepted, e.g. 40003245752"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -4764,8 +4764,8 @@
         "properties": {
           "regnr": {
             "type": "string",
-            "pattern": "^\\d{11}$",
-            "description": "11-digit Latvian registration number (Uzņēmumu reģistrs), e.g. 40003032065"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Latvian registration number: 11 digits; LV prefix (VAT) and spaces accepted, e.g. 40003245752"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -4859,8 +4859,8 @@
         "properties": {
           "regnr": {
             "type": "string",
-            "pattern": "^\\d{11}$",
-            "description": "11-digit Latvian registration number (Uzņēmumu reģistrs), e.g. 40003032065"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Latvian registration number: 11 digits; LV prefix (VAT) and spaces accepted, e.g. 40003245752"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -4954,8 +4954,8 @@
         "properties": {
           "regnr": {
             "type": "string",
-            "pattern": "^\\d{11}$",
-            "description": "11-digit Latvian registration number (Uzņēmumu reģistrs), e.g. 40003032065"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Latvian registration number: 11 digits; LV prefix (VAT) and spaces accepted, e.g. 40003245752"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -5049,8 +5049,8 @@
         "properties": {
           "oib": {
             "type": "string",
-            "pattern": "^\\d{8,11}$",
-            "description": "11-digit Croatian OIB (e.g. 92803032010); an 8- or 9-digit MBS court-register number is accepted too"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Croatian OIB: 11 digits, or an 8- or 9-digit MBS court-register number; HR prefix (VAT) and spaces accepted, e.g. 92803032010"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -5144,8 +5144,8 @@
         "properties": {
           "oib": {
             "type": "string",
-            "pattern": "^\\d{8,11}$",
-            "description": "11-digit Croatian OIB (e.g. 92803032010); an 8- or 9-digit MBS court-register number is accepted too"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Croatian OIB: 11 digits, or an 8- or 9-digit MBS court-register number; HR prefix (VAT) and spaces accepted, e.g. 92803032010"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -5233,14 +5233,14 @@
     {
       "name": "get_croatian_company_accounts",
       "title": "Croatian company annual-accounts filings",
-      "description": "Croatian company annual-accounts filings recorded at the Sudski registar (daily snapshot): per financial year, the filing type (GFI-POD report, statement of inactivity, statement of correction), consolidation flag, period covered and filing date, newest first; metadata only, never the document. `aucun_depot: true` is a measured fact. A sole trader (trgovac pojedinac, t.p.) or an undecided legal form returns 404, not billed; so does a name covered by an objection. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Croatian company annual-accounts filings recorded at the Sudski registar (daily snapshot): per financial year, the filing type (GFI-POD report, statement of inactivity, statement of correction), consolidation flag, period covered and filing date, newest first; metadata only, never the document. `aucun_depot: true` is a measured fact. A sole trader (trgovac pojedinac, t.p.) or an undecided legal form returns 404, not billed; so does a name covered by an objection. No default-risk score is computed for this country: the response carries score_defaillance (statut non_evaluable, closed-list reasons explained by GET /v1/lecture); never read it as a low score. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "oib": {
             "type": "string",
-            "pattern": "^\\d{8,11}$",
-            "description": "11-digit Croatian OIB (e.g. 92803032010); an 8- or 9-digit MBS court-register number is accepted too"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Croatian OIB: 11 digits, or an 8- or 9-digit MBS court-register number; HR prefix (VAT) and spaces accepted, e.g. 92803032010"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -5334,8 +5334,8 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[Cc][Hh][Ee]-?\\d{3}\\.?\\d{3}\\.?\\d{3}$",
-            "description": "Swiss UID (Unternehmens-Identifikationsnummer), CHE-xxx.xxx.xxx, e.g. CHE-102.732.681"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Swiss UID: CHE then 9 digits, dots and hyphen optional; VAT suffix (MWST, TVA, IVA) and spaces accepted, e.g. CHE-107.480.920"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -5429,8 +5429,8 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[Cc][Hh][Ee]-?\\d{3}\\.?\\d{3}\\.?\\d{3}$",
-            "description": "Swiss UID (Unternehmens-Identifikationsnummer), CHE-xxx.xxx.xxx, e.g. CHE-102.732.681"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Swiss UID: CHE then 9 digits, dots and hyphen optional; VAT suffix (MWST, TVA, IVA) and spaces accepted, e.g. CHE-107.480.920"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -5524,8 +5524,8 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^\\d{7}-\\d$",
-            "description": "Finnish Business ID (Y-tunnus), NNNNNNN-N, e.g. 0112038-9"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Finnish Business ID (Y-tunnus): 7 digits, hyphen, check digit; also accepted without the hyphen or as the VAT number (FI then the 8 digits), e.g. 0112038-9"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -5611,6 +5611,101 @@
       }
     },
     {
+      "name": "get_finnish_company_public_procurement",
+      "title": "Finnish company public procurement (Hilma)",
+      "description": "Public-procurement record of a Finnish company from Hilma (hankintailmoitukset.fi, award notices of Hansel's AVP-Read API, under the source's own terms: content unchanged, link to the original notice, source and date stated; national below-threshold and EU procurement): contract awards WON (`attributions`, one entry per lot: buyer, lot, CPV, lot and notice values in EUR, publication date, notice type, national flag, `url_avis` to the original notice) and notices ISSUED as a buyer (`avis_emis`, with the winners served), newest first, 100 each at most with `tronque_*`, totals and `stock`. A winner is served only when its Business ID is in the PRH's YTJ copy at read time (legal persons only), under that copy's name, never under the name typed in the notice; sole traders, foreign or unnumbered winners are only counted. A buyer is named only when proven (YTJ copy, or a public body of the closed list of Hilma types), otherwise `acheteur.non_prouve`; an eForms notice without a procedure id has no link and is not served, counted in `ecartes.avis_sans_lien`; a withdrawn notice never is. `aucune_attribution: true` is a NON-conclusive absence. A Business ID absent from the YTJ copy, or a name under objection (GDPR art. 21), returns 404, not billed; 503 (not billed) when the stock is missing or older than 7 days. Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Finnish Business ID (Y-tunnus): 7 digits, hyphen, check digit; also accepted without the hyphen or as the VAT number (FI then the 8 digits), e.g. 0112038-9"
+          },
+          "x_payment": {
+            "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
+            "type": "string"
+          },
+          "api_key": {
+            "description": "Optional Sirenic API key (srn_live_…) paying from credits. Ignored when x_payment is provided. See server instructions.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "payment_required": {
+            "type": "boolean",
+            "description": "True for an x402 quote instead of data."
+          },
+          "quote": {
+            "description": "The x402 quote {x402Version, accepts[]}.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "hint": {
+            "description": "How to settle the quote.",
+            "type": "string"
+          },
+          "free_tier": {
+            "description": "Free API key offer, with a quote.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "resultat": {
+            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "facturation": {}
+        },
+        "required": [
+          "payment_required"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "eu.sirenic/routes": [
+          "GET /v1/eu/entreprise/FI/:id/marches-publics"
+        ],
+        "eu.sirenic/prix": {
+          "GET /v1/eu/entreprise/FI/:id/marches-publics": {
+            "prix": "$0.02",
+            "par": "appel",
+            "devis_max": "$0.02"
+          }
+        },
+        "eu.sirenic/appel": {
+          "methode": "GET",
+          "chemin": "/v1/eu/entreprise/FI/{id}/marches-publics",
+          "accept": "application/json",
+          "rendu": "json"
+        }
+      }
+    },
+    {
       "name": "get_romanian_company_officers",
       "title": "Romanian company legal representatives (ONRC)",
       "description": "Romanian company legal representatives from the ONRC open data (data.gov.ro, CC BY 4.0, monthly national snapshot): every mandate published for every registration of the CUI (administrators, permanent representatives of corporate administrators, general director, supervisory board and directorate members, liquidators, judicial and special administrators), with the register's Romanian label, a closed-list family (role.famille) and the nature (natural person or entity, inferred from the presence of a birth date); sorted by family then name, duplicates across re-registrations merged; `aucun_mandat_publie` is measured on the complete snapshot. Name and role only: birth date, birthplace and domicile published by the source are never stored. Legal persons only (sole traders and family enterprises are refused 404). 503 fail-closed when the monthly snapshot is missing or older than 70 days. Paid via x402 ($0.01). When you report a result, cite its `citation` verbatim.",
@@ -5619,8 +5714,8 @@
         "properties": {
           "cui": {
             "type": "string",
-            "pattern": "^([Rr][Oo])?\\s?\\d{1,10}$",
-            "description": "Romanian CUI / fiscal code, 1 to 10 digits, with or without the RO prefix, e.g. 412052 or RO412052"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Romanian CUI (fiscal code): 1 to 10 digits; RO prefix (VAT) and spaces accepted, e.g. 412052"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -5708,14 +5803,14 @@
     {
       "name": "get_romanian_company_insolvency",
       "title": "Romanian company insolvency (ONRC register)",
-      "description": "Romanian company insolvency from the ONRC register open data (data.gov.ro, CC BY 4.0, monthly national snapshot): the register status codes of the bankruptcy (faliment), insolvency (Law 85/2014, Law 85/2006, Law 64/1995, judicial reorganisation, financial recovery), liquidation and dissolution families with their published Romanian labels and a closed family, plus the insolvency practitioners published among the legal representatives (judicial liquidator, judicial administrator, special or concordat administrator, liquidator; name and capacity only); `aucune_procedure` = no such status AND no practitioner, measured on the complete snapshot for a known CUI; statuses are undated and court decisions are not published, so a closed proceeding may remain recorded (`autres_statuts` carries the other register entries). Legal persons only. 503 fail-closed when the snapshot is missing or older than 70 days. Paid via x402 ($0.02). When you report a result, cite its `citation` verbatim.",
+      "description": "Romanian company insolvency from the ONRC register open data (data.gov.ro, CC BY 4.0, monthly national snapshot): the register status codes of the bankruptcy (faliment), insolvency (Law 85/2014, Law 85/2006, Law 64/1995, judicial reorganisation, financial recovery), liquidation and dissolution families with their published Romanian labels and a closed family, plus the insolvency practitioners published among the legal representatives (judicial liquidator, judicial administrator, special or concordat administrator, liquidator; name and capacity only); `aucune_procedure` = no such status AND no practitioner, measured on the complete snapshot for a known CUI; statuses are undated and court decisions are not published, so a closed proceeding may remain recorded (`autres_statuts` carries the other register entries, those of an earlier registration and proceedings the register itself says closed). Legal persons only. 503 fail-closed when the snapshot is missing or older than 70 days. Paid via x402 ($0.02). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "cui": {
             "type": "string",
-            "pattern": "^([Rr][Oo])?\\s?\\d{1,10}$",
-            "description": "Romanian CUI / fiscal code, 1 to 10 digits, with or without the RO prefix, e.g. 412052 or RO412052"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Romanian CUI (fiscal code): 1 to 10 digits; RO prefix (VAT) and spaces accepted, e.g. 412052"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -5803,14 +5898,14 @@
     {
       "name": "get_romanian_company_accounts",
       "title": "Romanian annual accounts (Ministry of Finance)",
-      "description": "Romanian company annual accounts from the Ministry of Finance open data (data.gov.ro, CC BY 4.0, financial years 2019-2024, every published year in one call): balance sheet (fixed and current assets, inventories, receivables, cash, liabilities, provisions, equity, paid-up capital), income statement (net turnover, total income and expenses, gross and net profit or loss), average headcount, CAEN Rev. 2 activity class and filing format (abridged or full). Amounts in RON as published, null = not published, never zero. Legal persons only; a company with no published statement answers 404 without charge (banks, insurers, NBFIs and NGOs file in separate, unserved files). Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Romanian company annual accounts from the Ministry of Finance open data (data.gov.ro, CC BY 4.0, financial years since 2019, every published year in one call): balance sheet (fixed and current assets, inventories, receivables, cash, liabilities, provisions, equity, paid-up capital), income statement (net turnover, total income and expenses, gross and net profit or loss), average headcount, CAEN Rev. 2 activity class and filing format (abridged or full). Amounts in RON as published, null = not published, never zero. Legal persons only; a company with no published statement answers 404 without charge (banks, insurers, NBFIs and NGOs file in separate, unserved files). No default-risk score is computed for this country: the response carries score_defaillance (statut non_evaluable, closed-list reasons explained by GET /v1/lecture); never read it as a low score. Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "cui": {
             "type": "string",
-            "pattern": "^([Rr][Oo])?\\s?\\d{1,10}$",
-            "description": "Romanian CUI / fiscal code, 1 to 10 digits, with or without the RO prefix, e.g. 412052 or RO412052"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Romanian CUI (fiscal code): 1 to 10 digits; RO prefix (VAT) and spaces accepted, e.g. 412052"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -6189,8 +6284,8 @@
         "properties": {
           "numero": {
             "type": "string",
-            "pattern": "^([Ii][Ee][\\s-]?)?\\d{1,9}$",
-            "description": "Irish CRO company number: 1 to 7 digits, e.g. 600161 (IE prefix and leading zeros tolerated)"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Irish CRO company number: 1 to 7 digits; IE prefix, leading zeros and spaces accepted, e.g. 600161"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -6278,14 +6373,14 @@
     {
       "name": "get_cypriot_company_officers",
       "title": "Cypriot company officers (DRCOR)",
-      "description": "Cypriot company officers from the Registrar of Companies open data (DRCOR, data.gov.cy, CC BY 4.0, monthly national snapshot): every mandate published for the company (directors, alternate directors, company secretaries, assistant and deputy secretaries, authorised persons of overseas companies), with the register's Greek role label and a closed-list family (role.famille), sorted by family then name; `aucun_mandat_publie` is measured on the complete snapshot. Name and role only: the source publishes no birth date, address, nationality or appointment date, and does not tell natural persons and corporate officers apart. Legal persons only: HE (company) and AE (overseas company); business names, partnerships and BN are refused before payment. Beyond 45 days without a new DRCOR publication the answer stays served and dated (`sans_publication_neuve`, `data_freshness`, perime in provenance; a zero is then non-conclusive); 503 fail-closed only when the snapshot is missing or our collection has not re-read the source for 45 days. Paid via x402 ($0.01). When you report a result, cite its `citation` verbatim.",
+      "description": "Cypriot company officers from the Registrar of Companies open data (DRCOR, data.gov.cy, CC BY 4.0, monthly national snapshot): every mandate published for the company (directors, alternate directors, company secretaries, assistant and deputy secretaries, authorised persons of overseas companies), with the register's Greek role label and a closed-list family (role.famille), sorted by family then name; `aucun_mandat_publie` is measured on the complete snapshot. Name and role only: the source publishes no birth date, address, nationality or appointment date, and does not tell natural persons and corporate officers apart. Legal persons only: HE (company) and AE (overseas company); business names, partnerships and BN are refused before payment. Beyond 45 days without a new DRCOR publication the answer stays served and dated (`sans_publication_neuve`, `data_freshness`, perime in provenance; a zero is then non-conclusive); 503 fail-closed only when the snapshot is missing or our collection has not re-read the source for 45 days. Unknown number or current name under objection (GDPR art. 21) = 404 (no charge). Paid via x402 ($0.01). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^([Hh][Ee]|[Aa][Ee]|[Ηη][Εε]|[Αα][Εε])[\\s.-]?0*\\d{1,7}$",
-            "description": "Cypriot registration number with its prefix: HE (company) or AE (overseas company), e.g. HE165 or AE1 (ΗΕ 165 accepted)"
+            "pattern": "^[A-Za-z0-9Α-Ωα-ωϵ.\\s_-]{1,24}$",
+            "description": "Cypriot registration number: HE (company) or AE (overseas company) then the number; Greek letters (ΗΕ, ΑΕ) and spaces accepted, e.g. HE165"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -6373,14 +6468,14 @@
     {
       "name": "get_lithuanian_company_accounts",
       "title": "Lithuanian annual accounts",
-      "description": "Lithuanian company annual accounts: balance sheets and profit-and-loss statements filed at the Juridinių asmenų registras (Registrų centras open data on data.gov.lt, CC BY 4.0, financial years 2015+, daily snapshot): EVERY filed financial year in one call: non-current and current assets, total assets (published or summed), equity, liabilities, tangible fixed assets, revenue, income, profit before tax, net profit, in EUR as published; filing template and standard, filing date. Only structured filings exist in the source (partial coverage stated); source lines published twice are merged and any disagreement is flagged in postes_divergents. Null = not published, never zero. Unknown JAR code, no structured filing or an individual enterprise (individuali įmonė, IĮ), its branch (individualios įmonės filialas) or representative office (individualios įmonės atstovybė), or an undecided form = 404 (no charge). Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Lithuanian company annual accounts: balance sheets and profit-and-loss statements filed at the Juridinių asmenų registras (Registrų centras open data on data.gov.lt, CC BY 4.0, financial years 2015+, daily snapshot): EVERY filed financial year in one call: non-current and current assets, total assets (published or summed), equity, liabilities, tangible fixed assets, revenue, income, profit before tax, net profit, in EUR as published; filing template and standard, filing date. Only structured filings exist in the source (partial coverage stated); source lines published twice are merged and any disagreement is flagged in postes_divergents. Null = not published, never zero. Unknown JAR code, no structured filing or an individual enterprise (individuali įmonė, IĮ), its branch (individualios įmonės filialas) or representative office (individualios įmonės atstovybė), or an undecided form = 404 (no charge). No default-risk score is computed for this country: the response carries score_defaillance (statut non_evaluable, closed-list reasons explained by GET /v1/lecture); never read it as a low score. Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "kodas": {
             "type": "string",
-            "pattern": "^\\d{9}$",
-            "description": "9-digit Lithuanian JAR code (Juridinių asmenų registras), e.g. 304500803"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Lithuanian JAR code (Juridinių asmenų registras): 9 digits; spaces accepted, e.g. 304500803"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -6468,14 +6563,14 @@
     {
       "name": "get_lithuanian_company_insolvency",
       "title": "Lithuanian company insolvency (JAR and AVNT)",
-      "description": "Lithuanian company insolvency status: legal status judged on the daily Registrų centras export of registered entities (JAR_IREGISTRUOTI.csv, CC BY 4.0) and the data.gov.lt publication served dated, for the Juridinių asmenų registras (31 closed-list codes: bankruptcy opened, bankrupt, in liquidation, liquidation due to bankruptcy, restructuring, removed…), with the AVNT case files since 2020 from data.gov.lt (CC BY 4.0): bankruptcies (court, initiator, opening, liquidation, termination, closing and removal dates, simplified procedure, intentional-bankruptcy ruling), restructurings (plan approval, end) and intentional bankruptcies, each with en_cours derived from the published dates. `statut_registre.selon` says where the status comes from: the export, or the publication for a removed company missing from it; a company missing from the export and not removed in data.gov.lt, or published without a status, has an unknown status, never active. `aucune_procedure: true` is a measured fact for a company known to the register, never for an unknown status; AVNT only goes back to 2020. Unknown JAR code or an individual enterprise (individuali įmonė, IĮ), its branch (individualios įmonės filialas) or representative office (individualios įmonės atstovybė), or an undecided form = 404 (no charge); a code the export lists but data.gov.lt does not publish yet = 404 identite_non_publiee (no charge). Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Lithuanian company insolvency status: legal status judged on the daily Registrų centras export of registered entities (JAR_IREGISTRUOTI.csv, CC BY 4.0) and the data.gov.lt publication served dated, for the Juridinių asmenų registras (31 closed-list codes: bankruptcy opened, bankrupt, in liquidation, liquidation due to bankruptcy, restructuring, removed…), with the AVNT case files since 2020 from data.gov.lt (CC BY 4.0): bankruptcies (court, initiator, opening, liquidation, termination, closing and removal dates, simplified procedure, intentional-bankruptcy ruling), restructurings (plan approval, end) and intentional bankruptcies, each with en_cours derived from the published dates. `statut_registre.selon` says where the status comes from: the export, or the publication for a removed company missing from it; a company missing from the export and not removed in data.gov.lt, or published without a status, has an unknown status, never active. `aucune_procedure: true` is a measured fact for a company known to the register, never for an unknown status; AVNT only goes back to 2020. Unknown JAR code, current name under objection (GDPR art. 21) or an individual enterprise (individuali įmonė, IĮ), its branch (individualios įmonės filialas) or representative office (individualios įmonės atstovybė), or an undecided form = 404 (no charge); a code the export lists but data.gov.lt does not publish yet = 404 identite_non_publiee (no charge). Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "kodas": {
             "type": "string",
-            "pattern": "^\\d{9}$",
-            "description": "9-digit Lithuanian JAR code (Juridinių asmenų registras), e.g. 304500803"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Lithuanian JAR code (Juridinių asmenų registras): 9 digits; spaces accepted, e.g. 304500803"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -6569,8 +6664,8 @@
         "properties": {
           "regnr": {
             "type": "string",
-            "pattern": "^\\d{11}$",
-            "description": "11-digit Latvian registration number (Uzņēmumu reģistrs), e.g. 40003032065"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Latvian registration number: 11 digits; LV prefix (VAT) and spaces accepted, e.g. 40003245752"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -6664,8 +6759,8 @@
         "properties": {
           "regnr": {
             "type": "string",
-            "pattern": "^\\d{11}$",
-            "description": "11-digit Latvian registration number (Uzņēmumu reģistrs), e.g. 40003032065"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Latvian registration number: 11 digits; LV prefix (VAT) and spaces accepted, e.g. 40003245752"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -6759,8 +6854,8 @@
         "properties": {
           "registrikood": {
             "type": "string",
-            "pattern": "^\\d{8}$",
-            "description": "8-digit Estonian registry code (registrikood, e-Business Register), e.g. 10003666"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Estonian registry code (registrikood): 8 digits, spaces accepted, e.g. 10060701"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -6854,8 +6949,8 @@
         "properties": {
           "registrikood": {
             "type": "string",
-            "pattern": "^\\d{8}$",
-            "description": "8-digit Estonian registry code (registrikood, e-Business Register), e.g. 10003666"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Estonian registry code (registrikood): 8 digits, spaces accepted, e.g. 10060701"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -6943,14 +7038,14 @@
     {
       "name": "get_estonian_company_officers",
       "title": "Estonian company officers and governance",
-      "description": "Officers and governance of an Estonian company from the official e-Business Register open data (RIK, CC BY 4.0), refreshed daily from the national photo: management board members, procurators, liquidators, bankruptcy trustees, general and limited partners, contact persons, share-register keepers (persons entered on the registry card), plus supervisory board members and chair, audit firms, auditors and bankruptcy committee members recorded beside the card. organe and role are closed lists with the register's code and wording (GET /v1/lecture); current mandates only (the source publishes no end date or history), with the registration date; standard representation rules (statutory template texts) and special conditions (type only). GDPR: natural persons come with first name, last name and role only, never the published identifier hash, birth date, address or e-mail. Legal persons only: sole proprietorships (FIE) are refused (404, payment cancelled). A known legal person with no registered role gets aucun_mandat_inscrit: true; one known only from the monthly identity copy, not covered by the daily photo, is refused (404 mandats_non_couverts, payment cancelled). Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Officers and governance of an Estonian company from the official e-Business Register open data (RIK, CC BY 4.0), refreshed daily from the national photo: management board members, procurators, liquidators, bankruptcy trustees, general and limited partners, contact persons, share-register keepers (persons entered on the registry card), plus supervisory board members and chair, audit firms, auditors and bankruptcy committee members recorded beside the card. organe and role are closed lists with the register's code and wording (GET /v1/lecture); current mandates only (the source publishes no end date or history), with the registration date; standard representation rules (statutory template texts) and special conditions (type only). GDPR: natural persons come with first name, last name and role only, never the published identifier hash, birth date, address or e-mail. Legal persons only: sole proprietorships (FIE) are refused (404, payment cancelled). A known legal person with no registered role gets aucun_mandat_inscrit: true; one known only from the monthly identity copy, not covered by the daily photo, is refused (404 mandats_non_couverts, payment cancelled). Unknown code or current name under objection (GDPR art. 21) = 404 (no charge). Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "registrikood": {
             "type": "string",
-            "pattern": "^\\d{8}$",
-            "description": "8-digit Estonian registry code (registrikood, e-Business Register), e.g. 10003666"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Estonian registry code (registrikood): 8 digits, spaces accepted, e.g. 10060701"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -7038,14 +7133,14 @@
     {
       "name": "get_estonian_company_shareholders",
       "title": "Estonian company members and shareholders",
-      "description": "Members and shareholders of an Estonian company from the official e-Business Register share register (RIK, CC BY 4.0), refreshed daily from the national photo: holding percentage, nominal value and currency as published (EEK before 2011, never converted), ownership type (sole, joint, undivided), verification source and registration date; AS shareholders and founders recorded beside the card under the same rule; share pledges and conditional transfers; capital from the general data when fresh; detenu_par_personnes_physiques_pct. Corporate holders are named with their registrikood or foreign code and country; natural persons are COUNTED with their holding and never named (GDPR, no chain to natural persons). Legal persons only: sole proprietorships are refused (404, payment cancelled), as is a legal person known only from the monthly identity copy, not covered by the daily photo (404 mandats_non_couverts). aucun_associe_inscrit: true is a register fact for a known legal person (its meaning depends on the legal form: dematerialised AS shares are held by the central depository). Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Members and shareholders of an Estonian company from the official e-Business Register share register (RIK, CC BY 4.0), refreshed daily from the national photo: holding percentage, nominal value and currency as published (EEK before 2011, never converted), ownership type (sole, joint, undivided), verification source and registration date; AS shareholders and founders recorded beside the card under the same rule; share pledges and conditional transfers; capital from the general data when fresh; detenu_par_personnes_physiques_pct. Corporate holders are named with their registrikood or foreign code and country; natural persons are COUNTED with their holding and never named (GDPR, no chain to natural persons). Legal persons only: sole proprietorships are refused (404, payment cancelled), as is a legal person known only from the monthly identity copy, not covered by the daily photo (404 mandats_non_couverts). aucun_associe_inscrit: true is a register fact for a known legal person (its meaning depends on the legal form: dematerialised AS shares are held by the central depository). Unknown code or current name under objection (GDPR art. 21) = 404 (no charge). Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "registrikood": {
             "type": "string",
-            "pattern": "^\\d{8}$",
-            "description": "8-digit Estonian registry code (registrikood, e-Business Register), e.g. 10003666"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Estonian registry code (registrikood): 8 digits, spaces accepted, e.g. 10060701"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -7133,14 +7228,14 @@
     {
       "name": "get_swedish_company_accounts",
       "title": "Swedish annual accounts",
-      "description": "Annual accounts of a Swedish company, decoded from the official iXBRL filings Bolagsverket publishes free of charge (EU high-value datasets, since 3 February 2025): EVERY digitally filed fiscal year in one call, with turnover (null = not disclosed under the K2 abridged format, never zero), operating and net result, total assets, equity, long- and short-term debt, average employees, plus the prior-year column as filed. Figures as published, in the filing currency (SEK). IMPORTANT COVERAGE LIMIT: digital filing is OPTIONAL in Sweden (~63% of annual reports in 2025, 53% in 2024) and the corpus starts with filings RECEIVED from 2020, so a company that is absent may simply have filed on paper. Officers (företrädare) are NOT available for Sweden: they are not part of the free datasets. No default-risk score is computed for this country yet: the response carries score_defaillance (statut non_evaluable, closed-list reasons that GET /v1/lecture explains); never read it as a low score. Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Annual accounts of a Swedish company, decoded from the official iXBRL filings Bolagsverket publishes free of charge (EU high-value datasets, since 3 February 2025): EVERY digitally filed fiscal year in one call, with turnover (null = not disclosed under the K2 abridged format, never zero), operating and net result, total assets, equity, long- and short-term debt, average employees, plus the prior-year column as filed. Figures as published, in the filing currency (SEK). IMPORTANT COVERAGE LIMIT: digital filing is OPTIONAL in Sweden (~63% of annual reports in 2025, 53% in 2024) and the corpus starts with filings RECEIVED from 2020, so a company that is absent may simply have filed on paper. No digital filing or current name under objection (GDPR art. 21) = 404 (no charge). Officers (företrädare) are NOT available for Sweden: they are not part of the free datasets. No default-risk score is computed for this country yet: the response carries score_defaillance (statut non_evaluable, closed-list reasons that GET /v1/lecture explains); never read it as a low score. Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "orgnr": {
             "type": "string",
-            "pattern": "^\\d{6}-?\\d{4}$",
-            "description": "10-digit Swedish organisationsnummer, with or without hyphen, e.g. 5560401977 or 556040-1977"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Swedish organisationsnummer: 10 digits; hyphen, spaces and the VAT form (SE, number, 01) accepted, e.g. 556040-1977"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -7234,8 +7329,8 @@
         "properties": {
           "orgnr": {
             "type": "string",
-            "pattern": "^\\d{6}-?\\d{4}$",
-            "description": "10-digit Swedish organisationsnummer, with or without hyphen, e.g. 5560401977 or 556040-1977"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Swedish organisationsnummer: 10 digits; hyphen, spaces and the VAT form (SE, number, 01) accepted, e.g. 556040-1977"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -7329,8 +7424,8 @@
         "properties": {
           "ico": {
             "type": "string",
-            "pattern": "^\\d{8}$",
-            "description": "8-digit Czech IČO of a LEGAL PERSON (leading zeros included), e.g. 27232433"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Czech IČO: 8 digits; CZ prefix (a legal person's DIČ) and spaces accepted, e.g. 45274649"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -7424,8 +7519,8 @@
         "properties": {
           "ico": {
             "type": "string",
-            "pattern": "^\\d{8}$",
-            "description": "8-digit Czech IČO of a LEGAL PERSON (leading zeros included), e.g. 27232433"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Czech IČO: 8 digits; CZ prefix (a legal person's DIČ) and spaces accepted, e.g. 45274649"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -7513,14 +7608,14 @@
     {
       "name": "get_polish_company_registry_events",
       "title": "Polish registry events (KRS)",
-      "description": "Registry EVENTS of a Polish company, derived from the official KRS daily bulletin (Krajowy Rejestr Sądowy, Ministry of Justice): liquidation opened or closed, bankruptcy, restructuring, activity suspension and resumption, dissolution, mergers and transformations, tax or social-security arrears and enforcement, annual-accounts filings, changes of name, legal form, registered office or share capital, and strike-off. Each event carries the bulletin day it appeared on and, when the register publishes one, the register's own date. The response always states the observation window (gap-free by construction; the register publishes no retroactive event history), and `jours_non_lus` names any bulletin day the register left empty between two full days: never read, so a change published that day may be missing (block partial, `aucun_evenement` false); a day unread for over 30 days closes the older window, which restarts the day after it. IMPORTANT: this endpoint does NOT check that the KRS number exists: a non-existent number returns exactly the same `aucun_evenement: true` answer as a real company that stayed quiet; the `existence` block says which case applies, and get_european_company_profile (pays=PL) settles existence with a 404. GDPR by design: no officers, shareholders, liquidators or curators, never a PESEL, and no FREE TEXT from the register either: the narrative wording of a decision can name a notary or a receiver, so it is read only to extract a date and then discarded (that date is flagged `date_source_inferee`). What is served: the event type from a closed list, its register section, its dates, its wpis number, amounts, and the deciding court or authority. A KRS whose recorded legal form is not on the served list (foreign entrepreneur or its branch, professional partnership, missing form) is refused (404 forme_juridique_non_servie, payment cancelled). Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Registry EVENTS of a Polish company, derived from the official KRS daily bulletin (Krajowy Rejestr Sądowy, Ministry of Justice): liquidation opened or closed, bankruptcy, restructuring, activity suspension and resumption, dissolution, mergers and transformations, tax or social-security arrears and enforcement, annual-accounts filings, changes of name, legal form, registered office or share capital, and strike-off. Each event carries the bulletin day it appeared on and, when the register publishes one, the register's own date. The response always states the observation window (gap-free by construction; the register publishes no retroactive event history), and `jours_non_lus` names any bulletin day the register left empty between two full days: never read, so a change published that day may be missing (block partial, `aucun_evenement` false, as it is when the extract was read on a published entry from which no event is derived); a day unread for over 30 days closes the older window, which restarts the day after it. IMPORTANT: this endpoint does NOT check that the KRS number exists: a non-existent number returns exactly the same `aucun_evenement: true` answer as a real company that stayed quiet; the `existence` block says which case applies, and get_european_company_profile (pays=PL) settles existence with a 404. GDPR by design: no officers, shareholders, liquidators or curators, never a PESEL, and no FREE TEXT from the register either: the narrative wording of a decision can name a notary or a receiver, so it is read only to extract a date and then discarded (that date is flagged `date_source_inferee`). What is served: the event type from a closed list, its register section, its dates, its wpis number, amounts, and the deciding court or authority. A KRS whose recorded legal form is not on the served list (foreign entrepreneur or its branch, professional partnership, missing form) is refused (404 forme_juridique_non_servie, payment cancelled). Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "krs": {
             "type": "string",
-            "pattern": "^\\d{10}$",
-            "description": "10-digit Polish KRS number, leading zeros included, e.g. 0000006865"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Polish KRS number: 10 digits; leading zeros optional, spaces and the KRS prefix accepted, e.g. 0000006865"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -7614,8 +7709,8 @@
         "properties": {
           "krs": {
             "type": "string",
-            "pattern": "^\\d{10}$",
-            "description": "10-digit Polish KRS number, leading zeros included, e.g. 0000034143"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Polish KRS number: 10 digits; leading zeros optional, spaces and the KRS prefix accepted, e.g. 0000006865"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -7703,14 +7798,14 @@
     {
       "name": "list_polish_company_filings",
       "title": "Polish company annual-accounts filings (KRS)",
-      "description": "Polish company annual-accounts filings recorded in the official KRS register extract (Ministry of Justice open API, live, 24 h cache): every filing since registration, newest first: financial statements (own and consolidated) with their filing date, auditor's report, approval resolution, management report, sustainability attestation, each with the period covered. Metadata only, never the figures or the document: the Financial Documents Repository (RDF) has no open API. aucun_depot: true is what the extract shows, not a proof of non-filing. A legal form off the served list (foreign entrepreneur or its branch, professional partnership) returns 404, not billed. 10-digit KRS number. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Polish company annual-accounts filings recorded in the official KRS register extract (Ministry of Justice open API, live, 24 h cache): every filing since registration, newest first: financial statements (own and consolidated) with their filing date, auditor's report, approval resolution, management report, sustainability attestation, each with the period covered. Metadata only, never the figures or the document: the Financial Documents Repository (RDF) has no open API. aucun_depot: true is what the extract shows, not a proof of non-filing. A legal form off the served list (foreign entrepreneur or its branch, professional partnership) returns 404, not billed. 10-digit KRS number. No default-risk score is computed for this country: the response carries score_defaillance (statut non_evaluable, closed-list reasons explained by GET /v1/lecture); never read it as a low score. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "krs": {
             "type": "string",
-            "pattern": "^\\d{10}$",
-            "description": "10-digit Polish KRS number, leading zeros included, e.g. 0000034143"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Polish KRS number: 10 digits; leading zeros optional, spaces and the KRS prefix accepted, e.g. 0000006865"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -7798,7 +7893,7 @@
     {
       "name": "get_french_company_intelligence",
       "title": "French company intelligence report",
-      "description": "Use for a GO/NO-GO decision (credit, investment, partnership) on a French company. Company INTELLIGENCE report (all Sirenic blocks cross-referenced in one call): identity & officers, financials with 3-year trend, sector positioning vs NAF peers, failure-risk score, BODACC legal alerts, commercial-court decisions on the company (Judilibre stock since 2024-12-31: counts, closed-list nature and role, official links; partial coverage stated, never « no litigation »), sanctions screening (6 official lists, company + each officer), public procurement (French DECP + EU TED), IP assets, cached capital structure, GLEIF entity profile (structure.profil_entite), industrial risk (Seveso/ICPE), AMF PSAN/SGP register statuses, HATVP lobbying summary and a live VIES VAT check. Returns closed-list SIGNALS traced to their register source, synthese.conclusions_interdites (closed list of what THIS report does not allow you to infer: never a probability of default, a credit rating or an absence of risk; plus group health, current situation, cash position or an established sanction when the read data cannot support them), a deterministic verdict (solide/correct/fragile/critique) with synthese.motifs_verdict (closed-list codes that decided it) and synthese.verdict_plafonne_par (name-match doubts that capped it at « correct »: when non-empty, read « correct » as « correct subject to verification »), and strengths/vigilance points. The financial block carries decalage_analytique (latest filing known at the register or announced in BODACC vs latest year analysed), stated in the summary when newer. The synthese also carries reserves (closed-list reading caveats), portee (what the verdict covers), confiance_financiere (the score band) and par_domaine (14 closed-list domains incl. employment, industrial risk and VAT). A company with no computable financial ratio (in practice no public accounts) and no other adverse signal gets `indeterminable` (insufficient public data, neither good nor bad), not `correct`. Two views (vue). synthese, this tool's default, is the summary view of the same report, computed in full at the same price: synthese and signals whole, the financial summary, risk blocks reduced to counts (never a person's name), missing blocks, the full report's provenance and this response's verification number (verification); detail_hors_synthese names each block left out or reduced, with the route that serves its detail. On the bought reports of the reference set it stays under 25,000 bytes, so under the 25,000 tokens Claude Code (2.1.293, measured on 2026-10-14) passes to the model by default. vue=complet returns the full report as compact JSON, a separate call at the same price, several times larger than that limit. A SIREN whose administrative status or legal category is missing in Sirene is refused: 404 identite_incomplete (body: siren, champs_absents, fiche), never charged. Fully disclosed legal persons only: a sole proprietorship, a restricted-diffusion unit or a group without legal personality is refused, 400 with the exact code, never charged. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a unit not proven to be a legal person is refused (400, never charged); in dirigeants_reseau, a company under partial diffusion, legal person included, gives no office: left out before any count, never counted. Public procurement block: Names are served for legal persons proven by their Sirene legal category only: a sole proprietorship, a group of natural persons or a category in doubt never has its name served and keeps its SIREN or SIRET, the omissions counted without identity in ecartes, over the entries the response serves (rule R1). A contract subject that names a person by a civility followed by a capital letter (M., Mme, Monsieur, Madame, Maître…) is served null, counted without identity in ecartes; the contract stays (rule R1). Paid via x402 ($1.00 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Use for a GO/NO-GO decision (credit, investment, partnership) on a French company. Company INTELLIGENCE report (all Sirenic blocks cross-referenced in one call): identity & officers, financials with 3-year trend, sector positioning vs NAF peers, failure-risk score, BODACC legal alerts, commercial-court decisions on the company (Judilibre stock since 2024-12-31: counts, closed-list nature and role, official links; partial coverage stated, never « no litigation »), sanctions screening (6 official lists, company + each officer), public procurement (French DECP + EU TED), IP assets, cached capital structure, GLEIF entity profile (structure.profil_entite), industrial risk (Seveso/ICPE), AMF PSAN/SGP register statuses, HATVP lobbying summary and a live VIES VAT check. Returns closed-list SIGNALS traced to their register source, synthese.conclusions_interdites (closed list of what THIS report does not allow you to infer: never a probability of default, a credit rating or an absence of risk; plus group health, current situation, cash position or an established sanction when the read data cannot support them), a deterministic verdict (solide/correct/fragile/critique) with synthese.motifs_verdict (closed-list codes that decided it) and synthese.verdict_plafonne_par (name-match doubts that capped it at « correct »: when non-empty, read « correct » as « correct subject to verification »), and strengths/vigilance points. The financial block carries decalage_analytique (latest filing known at the register or announced in BODACC vs latest year analysed), stated in the summary when newer. The synthese also carries reserves (closed-list reading caveats), portee (what the verdict covers), confiance_financiere (the score band) and par_domaine (14 closed-list domains incl. employment, industrial risk and VAT). A company with no computable financial ratio (in practice no public accounts) and no other adverse signal gets `indeterminable` (insufficient public data, neither good nor bad), not `correct`. Two views (vue). synthese, this tool's default, is the summary view of the same report, computed in full at the same price: synthese and signals whole, the financial summary, risk blocks reduced to counts (never a person's name), missing blocks, every provenance entry, shortened, and this response's verification number (verification); detail_hors_synthese names each block left out or reduced, with the route for its detail. On the bought reports of the reference set it stays under 25,000 bytes, so under the 25,000 tokens Claude Code (2.1.293, measured on 2026-10-14) passes to the model by default. vue=complet returns the full report as compact JSON, a separate call at the same price, several times that limit. A SIREN whose administrative status or legal category is missing in Sirene is refused: 404 identite_incomplete (body: siren, champs_absents, fiche), never charged. Fully disclosed legal persons only: a sole proprietorship, a restricted-diffusion unit or a group without legal personality is refused, 400 with the exact code, never charged. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a unit not proven to be a legal person is refused (400, never charged); in dirigeants_reseau, a company under partial diffusion, legal person included, gives no office: left out before any count, never counted. Public procurement block: Names are served for legal persons proven by their Sirene legal category only: a sole proprietorship, a group of natural persons or a category in doubt never has its name served and keeps its SIREN or SIRET, the omissions counted without identity in ecartes, over the entries the response serves (rule R1). A contract subject that names a person by a civility before a capital letter (M., Mme, Maître…, plurals included) is null, counted without identity in ecartes; the contract stays (rule R1). Paid via x402 ($1.00 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7905,7 +8000,7 @@
     {
       "name": "get_french_company_pdf_report",
       "title": "French company PDF report",
-      "description": "On-demand PDF report of a French company: a shareable due-diligence dossier (formatted KYB file: identity, officers, legal alerts, financials, sanctions screening; includes the AI health summary when cached). Every page footer carries a public verification link (/verifier/ and the response's verification number) that whoever receives the PDF can open. Returns the PDF as base64. A SIREN whose administrative status or legal category is missing in Sirene is refused: 404 identite_incomplete (body: siren, champs_absents, fiche), never charged. Fully disclosed legal persons only: a sole proprietorship, a restricted-diffusion unit or a group without legal personality is refused, 400 with the exact code, never charged. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a unit not proven to be a legal person is refused (400, never charged): no PDF, its name left out. Paid via x402 ($2.00 in USDC or EURC). Every request quotes $2.00, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us.",
+      "description": "On-demand PDF report of a French company: a shareable due-diligence dossier (formatted KYB file: identity, officers, legal alerts, financials, sanctions screening; includes the cached health check, if any). Every page footer carries a public verification link (/verifier/ and the response's verification number) that whoever receives the PDF can open. Returns the PDF as base64. A SIREN whose administrative status or legal category is missing in Sirene is refused: 404 identite_incomplete (body: siren, champs_absents, fiche), never charged. Fully disclosed legal persons only: a sole proprietorship, a restricted-diffusion unit or a group without legal personality is refused, 400 with the exact code, never charged. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a unit not proven to be a legal person is refused (400, never charged): no PDF, its name left out. Paid via x402 ($2.00 in USDC or EURC). Every request quotes $2.00, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9151,7 +9246,7 @@
     {
       "name": "get_french_company_kyb_batch",
       "title": "French KYB batch (2 to 100)",
-      "description": "Batch KYB: full KYB files for 2 to 100 French companies in one call, commercial-court decisions (Judilibre) included since 2026-09-24. Billed per company at $0.63 (30% off the $0.90 unit price) via x402: the amount is the unit price times the number of SIREN. A SIREN with no diffusible company is returned with trouve=false and billed as one lookup. A SIREN whose identity is incomplete (administrative status or legal category missing) comes back trouve=false with motif identite_incomplete, billed as one lookup. A fully disclosed sole proprietorship gets a facts-only line at the price of a line (perimetre_kyb.code entrepreneur_individuel_faits_seulement: no name, officers, financials, court decisions, score or sanctions screening; in vue=synthese, perimetre and sanctions non_effectue); the same facts cost less through the company profile (get_french_company_profile, $0.01) and the legal alerts (get_french_company_legal_alerts, $0.01). BODACC unreadable on a facts-only line: the whole batch 503, never charged. A restricted-diffusion SIREN, a group without legal personality, an unproven category or a targeted objection refuses the whole batch: 400, never charged, sirens_refuses gives each refused SIREN and its code; replay without them. Each file carries its own per-block provenance (official register, as_of date). Ideal for prospecting and compliance agents processing lists. For a customer or supplier list, pass vue=synthese: the full files of a large batch do not fit in a tool result. One compact line per SIREN (status and cessation date, insolvency proceedings and deregistrations, sanctions screening status and match count, never a name, court-decision count, last filed accounts, completeness, reserves), same checks, same price, batch-level provenance; the text result is compact JSON on a single line. procedure_le is the BODACC publication date of the latest proceedings notice, never the judgment date; radiation_le, the BODACC publication date of the latest deregistration notice, never the date of a judgment or of the deregistration. By default, Claude Code (2.1.293, measured on 2026-10-14) passes the model a tool result of up to 25,000 tokens counted by the API (a result of up to 50,001 characters passes uncounted); beyond that, the model only receives an error message and the path of a file. At the bounded worst case (each field of the lines and of the batch head at its bounded longest), 56 lines are guaranteed to fit, on a strict bound of the exact count: 1,848 tokens for the batch head and 395 per line as counted, each character changed since taken as one more token, at most 1,862 and 409. With real companies, measured on 2026-10-08: 100 SIREN took 16,698 tokens and 80 took 13,754 (2.1 characters per token). Every request quotes at least $1.26, up to $63.00, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a SIREN under partial diffusion refuses the whole batch (400, never charged); a fully disclosed sole proprietor gets a facts-only line, its name left out. When you report a result, cite its `citation` verbatim.",
+      "description": "Batch KYB: full KYB files for 2 to 100 French companies in one call, commercial-court decisions (Judilibre) included since 2026-09-24. Billed per company at $0.63 (30% off the $0.90 unit price) via x402: the amount is the unit price times the number of SIREN. A SIREN with no diffusible company is returned with trouve=false and billed as one lookup. A SIREN whose identity is incomplete (administrative status or legal category missing) comes back trouve=false with motif identite_incomplete, billed as one lookup. A fully disclosed sole proprietorship gets a facts-only line at the price of a line (perimetre_kyb.code entrepreneur_individuel_faits_seulement: no name, officers, financials, court decisions, score or sanctions screening; in vue=synthese, perimetre and sanctions non_effectue); the same facts cost less through the company profile (get_french_company_profile, $0.01) and the legal alerts (get_french_company_legal_alerts, $0.01). BODACC unreadable on a facts-only line: the whole batch 503, never charged. A restricted-diffusion SIREN, a group without legal personality, an unproven category or a targeted objection refuses the whole batch: 400, never charged, sirens_refuses gives each refused SIREN and its code; replay without them. Each file carries its own per-block provenance (official register, as_of date). Ideal for prospecting and compliance agents processing lists. For a customer or supplier list, pass vue=synthese: the full files of a large batch do not fit in a tool result. One compact line per SIREN (status and cessation date, insolvency proceedings and deregistrations, sanctions screening status and match count, never a name, court-decision count, last filed accounts, completeness, reserves), same checks, same price, batch-level provenance; the text result is compact JSON on a single line. procedure_le is the BODACC publication date of the latest proceedings notice, never the judgment date; radiation_le, the BODACC publication date of the latest deregistration notice, never the date of a judgment or of the deregistration. By default, Claude Code (2.1.293, measured on 2026-10-14) passes the model a tool result of up to 25,000 tokens counted by the API (a result of up to 50,001 characters passes uncounted); beyond that, the model only receives an error message and the path of a file. At the bounded worst case (each field of the lines and of the batch head at its bounded longest), 56 lines are guaranteed to fit, on a strict bound of the exact count: 1,848 tokens for the batch head and 395 per line as counted, each character changed since taken as one more token, at most 1,951 and 409. With real companies, measured on 2026-10-08: 100 SIREN took 16,698 tokens and 80 took 13,754 (2.1 characters per token). Every request quotes at least $1.26, up to $63.00, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a SIREN under partial diffusion refuses the whole batch (400, never charged); a fully disclosed sole proprietor gets a facts-only line, its name left out. When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9263,7 +9358,7 @@
     {
       "name": "get_french_company_identity_batch",
       "title": "French identity batch: SIREN, SIRET, VAT",
-      "description": "Batch identity check of a French customer or CRM file: 2 to 150 lines per call, each a SIREN, SIRET, French VAT number or name|postcode, in file order. Use when a user hands over a customer export, e.g. « Voici mon export clients, complète et corrige SIREN, SIRET et TVA. » or « Enrichis et nettoie ma base CRM : SIREN, TVA, adresse, cessés et doublons. » Per line: resolution (resolu, a_confirmer with up to 5 candidates ranked by score_confiance, introuvable, siren_invalide, siren_inconnu, non_diffusible), SIREN, head-office SIRET, status and cessation date, address, VAT number checked live on VIES (indisponible, never a false invalide), duplicates flagged (doublon_de). VAT checks: in French business hours, VIES serves one verdict every 4 to 5 s and refuses concurrency; before pipelined checks, a full batch had 15 of 262 resolved lines checked; with them, outside business hours (23:51 UTC), 105 of 265; measured 2026-10-08; a line whose check could not start in time says non_verifie, budget_vies_epuise. Never a silent choice: a name is resolved only by a single candidate of the complete index union at its postcode that bears that name (legal name, usual name or acronym), otherwise a_confirmer; natural persons are never served as candidates (counted in candidats_non_servis). With ambiguous names, send 50 lines per call (each a_confirmer line carries its candidates). Request line up to 11000 bytes: about 148 names of 63 characters. With depuis (a past day or today), at most 20 lines per call: each resolu line also carries changements, what changed since that date in BODACC and the local stocks (verdict nouveautes, rien_de_nouveau or lecture_incomplete, totals per type, the 3 latest facts, the window actually read, lecture_complete and the line's blocks not read; stocks stale for that date are named once at the top, in changements.stocks_perimes); any other line says why in motif_sans_changements; billed $0.03 per line. EU tenders and industrial property: get_french_company_updates_since, one company per call. Billed per line at $0.03 via x402, duplicates included; with a verified account's API key, 100 lines a month are free, and a call of more lines than are left is paid in full. Closed lists: GET /v1/lecture. A full call of this tool costs at most $4.50 (150 lines), $0.60 with depuis (20 lines). A full-size request quotes up to $4.50, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. When you report a result, cite its `citation` verbatim.",
+      "description": "Batch identity check of a French customer or CRM file: 2 to 150 lines per call, each a SIREN, SIRET, French VAT number or name|postcode, in file order. Use when a user hands over a customer export, e.g. « Voici mon export clients, complète et corrige SIREN, SIRET et TVA. » or « Enrichis et nettoie ma base CRM : SIREN, TVA, adresse, cessés et doublons. » Per line: resolution (resolu, a_confirmer with up to 5 candidates ranked by correspondance_nom, then score_confiance, introuvable, siren_invalide, siren_inconnu, non_diffusible), SIREN, head-office SIRET, status and cessation date, address, VAT number checked live on VIES (indisponible, never a false invalide), duplicates flagged (doublon_de). VAT checks: in French business hours, VIES serves one verdict every 4 to 5 s and refuses concurrency; before pipelined checks, a full batch had 15 of 262 resolved lines checked; with them, outside business hours (23:51 UTC), 105 of 265; measured 2026-10-08; a line whose check could not start in time says non_verifie, budget_vies_epuise. Never a silent choice: a name is resolved only by a single candidate of the complete index union at its postcode that bears that name (legal name, usual name or acronym), otherwise a_confirmer; natural persons are never served as candidates (counted in candidats_non_servis). With ambiguous names, send 50 lines per call (each a_confirmer line carries its candidates). Request line up to 11000 bytes: about 148 names of 63 characters. With depuis (a past day or today), at most 20 lines per call: each resolu line also carries changements, what changed since that date in BODACC and the local stocks (verdict nouveautes, rien_de_nouveau or lecture_incomplete, totals per type, the 3 latest facts, the window actually read, lecture_complete and the line's blocks not read; stocks stale for that date are named once at the top, in changements.stocks_perimes); any other line says why in motif_sans_changements; billed $0.03 per line. EU tenders and industrial property: get_french_company_updates_since, one company per call. Billed per line at $0.03 via x402, duplicates included; with a verified account's API key, 100 lines a month are free, and a call of more lines than are left is paid in full. Closed lists: GET /v1/lecture. A full call of this tool costs at most $4.50 (150 lines), $0.60 with depuis (20 lines). A full-size request quotes up to $4.50, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9589,7 +9684,7 @@
     {
       "name": "prepare_european_invoice_file",
       "title": "Prepare Belgian or Polish invoice file",
-      "description": "Use when the company you are about to invoice or pay is BELGIAN or POLISH and you must verify the supplier before payment (for France, use prepare_french_invoice_file). ONE call returns official registry identity, the VAT number checked against VIES (Belgium's structured B2B e-invoicing mandate has been in force since 1 January 2026) and, uniquely in Poland, whether the IBAN is actually DECLARED by that taxpayer in the official White List (wykaz podatnikow VAT). The Polish check has FISCAL scope: paying more than 15,000 PLN into an undeclared account costs the buyer the deduction and creates joint liability for the supplier's VAT (art. 117ba Ordynacja podatkowa), so an undeclared account is a blocking reason. Everywhere else the bank leg is a FORM check (ISO 13616 structure + mod-97 key) plus bank identification, never a payee verification: with an `iban` supplied, verdict.non_verifie sits next to the verdict and names what is not checked (account existence, holder name), and the White List itself proves the account is DECLARED by that taxpayer, never who holds it. Returns a deterministic pret_a_facturer verdict with closed-list reasons, each tagged blocking or informational. In Poland, a taxpayer without a KRS number (a CEIDG sole trader, or an undecided case) gets these checks without its name or address, the omission counted in ecartes; so do, in Belgium, an entity without legal form (a natural-person enterprise) or of a form without legal personality, and in Poland a KRS entity of an undecided form (a foreign entrepreneur's branch). The response is Ed25519-signed and carries provenance[]: one entry per block served, with the official register, its licence and its as_of date, the White List entry carrying the date actually sent to the ministry's API, so the payment decision is provable to an auditor offline. Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Use when the company you are about to invoice or pay is BELGIAN or POLISH and you must verify the supplier before payment (for France, use prepare_french_invoice_file). ONE call returns official registry identity, the VAT number checked against VIES (Belgium's structured B2B e-invoicing mandate has been in force since 1 January 2026) and, uniquely in Poland, whether the IBAN is actually DECLARED by that taxpayer in the official White List (wykaz podatnikow VAT). The Polish check has FISCAL scope: paying more than 15,000 PLN into an undeclared account costs the buyer the deduction and creates joint liability for the supplier's VAT (art. 117ba Ordynacja podatkowa), so an undeclared account is a blocking reason. Everywhere else the bank leg is a FORM check (ISO 13616 structure + mod-97 key) plus bank identification, never a payee verification: with an `iban` supplied, verdict.non_verifie sits next to the verdict and names what is not checked (account existence, holder name), and the White List itself proves the account is DECLARED by that taxpayer, never who holds it. Returns a deterministic pret_a_facturer verdict with closed-list reasons, each tagged blocking or informational. In Poland, a taxpayer without a KRS number (a CEIDG sole trader, or an undecided case) gets these checks without its name or address, the omission counted in ecartes; so do, in Belgium, an entity without legal form (a natural-person enterprise) or of a form without legal personality, and in Poland a KRS entity of an undecided form (a foreign entrepreneur's branch). The response carries provenance[]: one entry per block served, with the official register, its licence and its as_of date, the White List entry carrying the date actually sent to the ministry's API, so the payment decision is provable to an auditor offline. Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9710,11 +9805,11 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^\\d{10}$",
-            "description": "10-digit Belgian enterprise number (KBO/BCE)"
+            "pattern": "^[A-Za-z0-9.\\s-]{1,24}$",
+            "description": "Belgian enterprise number (KBO/BCE): 10 digits; dots, spaces, BE prefix (VAT) and the former 9-digit form accepted, e.g. 0403199702"
           },
           "depuis": {
-            "description": "Start day (default: rolling 12 months; never earlier than five years back: older notifications are deleted, and periode.depuis_demande says when a request was bounded). Accepts YYYY-MM-DD (a real date), or a full ISO 8601 timestamp (offset Z, ±HH:MM, ±HHMM or none, read as UTC): only its UTC day is kept.",
+            "description": "Start day (default: rolling 12 months; bounded to the first day held and to five years back: periode.depuis_demande and periode.borne then say so). Accepts YYYY-MM-DD (a real date), or a full ISO 8601 timestamp (offset Z, ±HH:MM, ±HHMM or none, read as UTC): only its UTC day is kept.",
             "type": "string",
             "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})(?:T(\\d{2}):(\\d{2})(?::(\\d{2})(?:[.,]\\d{1,9})?)?(?:Z|([+-])(\\d{2}):?(\\d{2}))?)?$"
           },
@@ -9817,7 +9912,7 @@
             "description": "LEI (20 chars, ISO 17442) or ISIN (12 chars) of the German listed issuer"
           },
           "depuis": {
-            "description": "Start day (default: rolling 12 months; BaFin keeps 12 months; never earlier than five years back, and periode.depuis_demande says when a request was bounded). Accepts YYYY-MM-DD (a real date), or a full ISO 8601 timestamp (offset Z, ±HH:MM, ±HHMM or none, read as UTC): only its UTC day is kept.",
+            "description": "Start day (default: rolling 12 months, all that BaFin keeps; an earlier day is bounded: periode.depuis_demande and periode.borne then say so). Accepts YYYY-MM-DD (a real date), or a full ISO 8601 timestamp (offset Z, ±HH:MM, ±HHMM or none, read as UTC): only its UTC day is kept.",
             "type": "string",
             "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})(?:T(\\d{2}):(\\d{2})(?::(\\d{2})(?:[.,]\\d{1,9})?)?(?:Z|([+-])(\\d{2}):?(\\d{2}))?)?$"
           },
@@ -10222,7 +10317,7 @@
     {
       "name": "get_french_association_notices",
       "title": "French association JOAFE notices",
-      "description": "Official Journal notices (JOAFE, DILA) of a French association by RNA number, the association equivalent of BODACC: creations, modifications (title, purpose, registered office), dissolutions, corrections, most recent first, with issue and declaration dates, prefecture, registered office (street line null with adresse_masquee when it names a person, as in the profile), purpose themes and the PDF file name. Carries couverture (first and last loaded issue): no notice inside that window is a fact, not a gap. Weekly issue loaded every Tuesday; a stale stock returns 503 and is not charged. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Official Journal notices (JOAFE, DILA) of a French association by RNA number, the association equivalent of BODACC: creations, modifications (title, purpose, registered office), dissolutions, corrections, most recent first, with issue and declaration dates, prefecture, registered office (street line null with adresse_masquee when it names a person, as in the profile), purpose themes and the PDF file name. Carries couverture (window, annees_incompletes): no notice in a complete year is a fact, not a gap. Weekly issue loaded every Tuesday; a stale stock returns 503 and is not charged. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10508,7 +10603,7 @@
     {
       "name": "prepare_french_invoice_file",
       "title": "Prepare French invoice file",
-      "description": "Use when you are about to invoice or pay a FRENCH company and must verify the supplier before payment: onboarding, first invoice, first payment, or bank details that just changed. The French e-invoicing mandate applies from 1 September 2026 (receiving obligatory for every VAT-liable company; issuing phased: large and mid-sized companies 1 September 2026, SMEs and micro-enterprises 1 September 2027), so every French counterparty has to be checked. ONE call returns the whole agent-side file: legal identity & obligation dates, the computed intra-EU VAT number verified LIVE against VIES, an IBAN FORM check (ISO 13616 structure + mod-97 key) with the bank identified from official registries when `iban` is supplied, and a deterministic verdict pret_a_facturer (true/false) whose reasons come from a CLOSED list, each tagged blocking or informational and traced to its source. A VIES outage yields an honest informational reason, never a false invalid. Not a payee verification, and the verdict says so where the decision is read: with an `iban` supplied, verdict.non_verifie sits NEXT TO pret_a_facturer and names what is never checked (the account's existence and the holder's name). An IBAN on a published list of known documentation samples is flagged by the informational reason iban_exemple_documentation, whose absence is not proof of the contrary (the verdict stays green: such an IBAN is well-formed; the account's existence is not tested). The response is Ed25519-signed and carries provenance[] (one entry per block served, with the official register, its licence and its as_of date), so the decision stays auditable offline months later. A SIREN whose administrative status or legal category is missing in Sirene is refused: 404 identite_incomplete (body: siren, champs_absents, fiche), never charged. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a unit not proven to be a legal person has destinataire.denomination null, uncounted; destinataire.information states the partial diffusion. Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Use when you are about to invoice or pay a FRENCH company and must verify the supplier before payment: onboarding, first invoice, first payment, or bank details that just changed. The French e-invoicing mandate applies from 1 September 2026 (receiving obligatory for every VAT-liable company; issuing phased: large and mid-sized companies 1 September 2026, SMEs and micro-enterprises 1 September 2027), so every French counterparty has to be checked. ONE call returns the whole agent-side file: legal identity & obligation dates, the computed intra-EU VAT number verified LIVE against VIES, an IBAN FORM check (ISO 13616 structure + mod-97 key) with the bank identified from official registries when `iban` is supplied, and a deterministic verdict pret_a_facturer (true/false) whose reasons come from a CLOSED list, each tagged blocking or informational and traced to its source. A VIES outage yields an honest informational reason, never a false invalid. Not a payee verification, and the verdict says so where the decision is read: with an `iban` supplied, verdict.non_verifie sits NEXT TO pret_a_facturer and names what is never checked (the account's existence and the holder's name). An IBAN on a published list of known documentation samples is flagged by the informational reason iban_exemple_documentation, whose absence is not proof of the contrary (the verdict stays green: such an IBAN is well-formed; the account's existence is not tested). The response carries provenance[] (one entry per block served, with the official register, its licence and its as_of date), so the decision stays traceable to its official sources months later. A SIREN whose administrative status or legal category is missing in Sirene is refused: 404 identite_incomplete (body: siren, champs_absents, fiche), never charged. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a unit not proven to be a legal person has destinataire.denomination null, uncounted; destinataire.information states the partial diffusion. Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10725,7 +10820,7 @@
     {
       "name": "verify_iban_bank",
       "title": "Verify IBAN and bank (SEPA)",
-      "description": "IBAN verification and bank validation for SEPA: use when you are about to pay a NEW or CHANGED IBAN, or when onboarding a supplier's bank details, and want the cheapest check of the supplier before payment. Runs a FORM check on the IBAN (ISO 13616 structure + mod-97 key), identifies the bank from FREE official registers (France: name+LEI+SIREN via ACPR/REGAFI; Belgium, Austria, Netherlands: name+BIC; Germany when the Bundesbank file is loaded, incl. LEI where available; French banks get their BIC via the GLEIF/SWIFT BIC-to-LEI mapping). Explicitly NOT a payee verification (the account holder's name is never checked and the account's existence is not tested, verification_titulaire: non_disponible): a well-formed IBAN at an identified bank is no proof that the account belongs to your supplier. The answer says this in machine-readable form next to `valide`: nature_du_controle (forme | forme_et_registres), non_verifie [account existence, holder name] and exemple_de_documentation, true for IBANs on a published list of known documentation samples, which pass every check; the account's existence is not tested; false is not proof of the contrary. The response is Ed25519-signed and carries provenance[]: one entry per block served, naming the official register actually consulted, its licence and its as_of date. For the full invoicing verdict on a French counterparty, call prepare_french_invoice_file instead. Paid via x402 ($0.005 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "IBAN verification and bank validation for SEPA: use when you are about to pay a NEW or CHANGED IBAN, or when onboarding a supplier's bank details, and want the cheapest check of the supplier before payment. Runs a FORM check on the IBAN (ISO 13616 structure + mod-97 key), identifies the bank from FREE official registers (France: name+LEI+SIREN via ACPR/REGAFI; Belgium, Austria, Netherlands: name+BIC; Germany when the Bundesbank file is loaded, incl. LEI where available; French banks get their BIC via the GLEIF/SWIFT BIC-to-LEI mapping). Explicitly NOT a payee verification (the account holder's name is never checked and the account's existence is not tested, verification_titulaire: non_disponible): a well-formed IBAN at an identified bank is no proof that the account belongs to your supplier. The answer says this in machine-readable form next to `valide`: nature_du_controle (forme | forme_et_registres), non_verifie [account existence, holder name] and exemple_de_documentation, true for IBANs on a published list of known documentation samples, which pass every check; the account's existence is not tested; false is not proof of the contrary. The response carries provenance[]: one entry per block served, naming the official register actually consulted, its licence and its as_of date. For the full invoicing verdict on a French counterparty, call prepare_french_invoice_file instead. Paid via x402 ($0.005 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10821,13 +10916,13 @@
     {
       "name": "search_bodacc_announcements",
       "title": "Search BODACC announcements",
-      "description": "Search French BODACC legal announcements by CRITERIA instead of by company, the monitoring question no other Sirenic tool answers: WHICH companies entered insolvency proceedings in department 59 this week? Pick a family (collective/insolvency proceedings, deregistrations, sales and transfers, incorporations, accounts filings, conciliation, professional recovery, modifications, registrations, miscellaneous), a date window (`depuis`, optional `jusqu_a`) and optionally a French department code. Returns up to 100 announcements, newest first, each with SIREN, court, town, department and the judgment in closed fields (nature, date, family, category, appointed officers by role and form, never a name, date of cessation of payments), plus `tronque` when there were more. The judgment's operative FREE TEXT is deliberately removed everywhere (it names court-appointed administrators with their address), so facts living only in that text are NOT here: follow `url_bodacc`, or get_french_company_legal_alerts for a single company. Announcements about SOLE TRADERS are deliberately EXCLUDED (their name is personal data) and their count is returned in `exclues_personnes_physiques`, and records whose person type was unreadable are counted apart in `exclues_type_indetermine` (fail-closed guard). An announcement is not a verdict: the insolvency family also contains closures and cancellations; read the CURRENT state with get_french_company_legal_alerts or get_french_company_default_risk. Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Search French BODACC legal announcements by CRITERIA instead of by company, the monitoring question no other Sirenic tool answers: WHICH companies entered insolvency proceedings in department 59 this week? Pick a family (collective/insolvency proceedings, deregistrations, sales and transfers, incorporations, accounts filings, conciliation, professional recovery, modifications, registrations), a date window (`depuis`, optional `jusqu_a`) and optionally a French department code. Returns up to 100 announcements, newest first, each with SIREN, court, town, department and the judgment in closed fields (nature, date, family, category, appointed officers by role and form, never a name, date of cessation of payments), plus `tronque` when there were more. The judgment's operative FREE TEXT is deliberately removed everywhere (it names court-appointed administrators with their address), so facts living only in that text are NOT here: follow `url_bodacc`, or get_french_company_legal_alerts for a single company. Announcements about SOLE TRADERS are deliberately EXCLUDED (their name is personal data) and their count is returned in `exclues_personnes_physiques`, and records whose person type was unreadable are counted apart in `exclues_type_indetermine` (fail-closed guard). An announcement is not a verdict: the insolvency family also contains closures and cancellations; read the CURRENT state with get_french_company_legal_alerts or get_french_company_default_risk. Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "famille": {
             "type": "string",
-            "description": "Family code (upstream BODACC codes): dpc (accounts filings, the largest family), modification, creation, radiation, collective (insolvency proceedings), vente, immatriculation, divers, conciliation, retablissement_professionnel"
+            "description": "Family code (upstream BODACC codes): dpc (accounts filings, the largest family), modification, creation, radiation, collective (insolvency proceedings), vente, immatriculation, conciliation, retablissement_professionnel"
           },
           "depuis": {
             "type": "string",
@@ -10936,7 +11031,7 @@
     {
       "name": "get_french_company_file",
       "title": "French company file (choose blocks)",
-      "description": "Full French company file in ONE call, paying only for the blocks you ask for: for when you need several things about the same company and do not want to chain calls. The identity base is $0.01; add any of etablissements, alertes_bodacc, contentieux, finances, marches_publics, marches_publics_ue, lobbying, risques_industriels, agrements, pi, documents, facturation_prep, score. Each block costs exactly what its dedicated endpoint costs, and the total is capped at $0.35. Any block that cannot be served is NAMED with a reason from a closed list: aucune_donnee (a negative answer, e.g. no patents), non_diffusible (GDPR/partial disclosure), non_couvert (not a proven legal person), panne_amont (upstream register down), stock_perime (local copy past its age limit), collecte_en_cours (local stock empty or never loaded) or identite_incomplete (incomplete identity). For a verdict rather than raw blocks, use get_french_company_intelligence ($1.00). An identity whose administrative status or legal category is missing in Sirene is served with blocs_absents (raison identite_incomplete) and a partial provenance. Blocks built on it (score, facturation_prep) are absent for that reason (identite_incomplete). If no requested block is served and one is down, stale (stock_perime) or with its local stock empty or never loaded (collecte_en_cours), the call returns 503 (a retry may serve a down block); else if one is refused for that reason, 404 identite_incomplete; neither is charged. Asking for score on a sole proprietorship, a restricted-diffusion unit or a group without legal personality refuses the whole file: 400 with the exact code, never charged. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): for a unit not proven to be a legal person, identite.denomination and every documents nom_document are null, counted in ecartes.diffusion_partielle; facturation_prep.destinataire.denomination is null, uncounted, and destinataire.information states the partial diffusion. Public procurement block: Names are served for legal persons proven by their Sirene legal category only: a sole proprietorship, a group of natural persons or a category in doubt never has its name served and keeps its SIREN or SIRET, the omissions counted without identity in ecartes, over the entries the response serves (rule R1). A contract subject that names a person by a civility followed by a capital letter (M., Mme, Monsieur, Madame, Maître…) is served null, counted without identity in ecartes; the contract stays (rule R1). Paid via x402 in USDC or EURC. When you report a result, cite its `citation` verbatim.",
+      "description": "Full French company file in ONE call, paying only for the blocks you ask for: for when you need several things about the same company and do not want to chain calls. The identity base is $0.01; add any of etablissements, alertes_bodacc, contentieux, finances, marches_publics, marches_publics_ue, lobbying, risques_industriels, agrements, pi, documents, facturation_prep, score. Each block costs exactly what its dedicated endpoint costs, and the total is capped at $0.35. Any block that cannot be served is NAMED with a reason from a closed list: aucune_donnee (a negative answer, e.g. no patents), non_diffusible (GDPR/partial disclosure), non_couvert (not a proven legal person), panne_amont (upstream register down), stock_perime (local copy past its age limit), collecte_en_cours (local stock empty or never loaded) or identite_incomplete (incomplete identity). For a verdict rather than raw blocks, use get_french_company_intelligence ($1.00). An identity whose administrative status or legal category is missing in Sirene is served with blocs_absents (raison identite_incomplete) and a partial provenance. Blocks built on it (score, facturation_prep) are absent for that reason (identite_incomplete). If no requested block is served and one is down, stale (stock_perime) or with its local stock empty or never loaded (collecte_en_cours), the call returns 503 (a retry may serve a down block); else if one is refused for that reason, 404 identite_incomplete; neither is charged. Asking for score on a sole proprietorship, a restricted-diffusion unit or a group without legal personality refuses the whole file: 400 with the exact code, never charged. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): for a unit not proven to be a legal person, identite.denomination and every documents nom_document are null, counted in ecartes.diffusion_partielle; facturation_prep.destinataire.denomination is null, uncounted, and destinataire.information states the partial diffusion. Public procurement block: Names are served for legal persons proven by their Sirene legal category only: a sole proprietorship, a group of natural persons or a category in doubt never has its name served and keeps its SIREN or SIRET, the omissions counted without identity in ecartes, over the entries the response serves (rule R1). A contract subject that names a person by a civility before a capital letter (M., Mme, Maître…, plurals included) is null, counted without identity in ecartes; the contract stays (rule R1). Paid via x402 in USDC or EURC. When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -11061,7 +11156,7 @@
     {
       "name": "suggest_company_names",
       "title": "Suggest French company names (free)",
-      "description": "FREE. French company name autocomplete: type the beginning of a company name and get up to 5 matches with SIREN, city, postcode, NAF code (with its nomenclature, NAF 2025 code and status) and active/ceased status. Use it FIRST to turn a name into the SIREN that every other Sirenic tool takes as input: no account, no API key, no payment. Source: the official INSEE Sirene register (open data), companies and sole traders whose record is publicly diffusible. Matches the START of the name, then whole words; no typo tolerance and no match-confidence score; for those, plus the full profile, use search_french_companies ($0.002) and get_french_company_profile ($0.01).",
+      "description": "FREE. French company name autocomplete: type its start, get up to 5 matches with SIREN, city, postcode, NAF code (nomenclature, NAF 2025 code and status) and active/ceased status. Use it FIRST to turn a name into the SIREN every other Sirenic tool takes: no account, no API key. Source: the official INSEE Sirene register (open data), publicly diffusible companies and sole traders. Matches the START of the name, then whole words; a suggestion carrying nom_commercial was found by that trade name; no typo tolerance, no match-confidence score: for those and the profile, use search_french_companies ($0.002) and get_french_company_profile ($0.01).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -11152,7 +11247,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 10000,
-            "description": "Raw text to scan (max 10,000 chars)"
+            "description": "Raw text to scan (max 10,000 chars, and about 15 KB once URL-encoded: an accented letter takes 6 bytes, a space 3)"
           }
         },
         "required": [
@@ -11227,14 +11322,14 @@
     {
       "name": "create_surveillance_watch",
       "title": "Create a company watch",
-      "description": "Company monitoring for France, for when the relationship OUTLASTS the check (customer, borrower, supplier, portfolio company): create a 30, 90 or 365-day watchlist over French companies and/or directors. A director target (dirigeant:Name) is a name only, namesakes included, reserved to identified Sirenic accounts: paid with a Sirenic API key, never with an x402 payment, otherwise 401 compte_requis and nothing is charged. Sirenic checks every target DAILY (BODACC filings, status & officer changes, sanctions and AMF-blacklist matches, PSAN/SGP status, Seveso/ICPE changes, new French & EU procurement awards, and since 2026-09-24 commercial-court decisions newly linked to the company, event decision_tcom_rattachee; for directors: new/ended public offices, diffed only on a complete list, a name matching more companies than one page, a company removed by a GDPR objection, or a name matching one, being marked mandats_partiels (from creation when the list read then is already incomplete)) and delivers events via Ed25519-signed webhook and/or e-mail digest, always pollable with the returned bearer token, plus an expiry reminder 7 days ahead. An official source that cannot be read emits one surveillance_degradee per outage, then surveillance_retablie (source, ouverte_le, retablie_le) at the first check that reads it again. Event types and payloads: listes_fermees.type_evenement_surveillance of GET /v1/lecture (free). An API key pays it from its account credits instead of x402. A watchlist created with a key is listed in that account's client area (GET /compte/surveillances with the key), where it can be stopped; one paid via x402 can be linked there by its token. renouvellement=auto (paid with an account key only) opts in to automatic renewal on the account credits at each expiry, same duration, never above the amount stated in renouvellement_automatique (stop it in the client area). Paid via x402, per target AND per duration: $0.05 for 30 days, $0.135 for 90 days, $0.50 for 365 days (amount = that unit price × number of targets, so up to $50.00 for 100 targets over a year). The amount paid at creation is not refunded on stopping (automatic renewal: articles 9.5 and 9.6 of the terms of sale). A full-size request quotes up to $50.00, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. When you report a result, cite its `citation` verbatim.",
+      "description": "Company monitoring for France, for when the relationship OUTLASTS the check (customer, borrower, supplier, portfolio company): create a 30, 90 or 365-day watchlist over French companies and/or directors. A director target (dirigeant:Name) is a name only, namesakes included, reserved to identified Sirenic accounts: paid with a Sirenic API key, never with an x402 payment, otherwise 401 compte_requis and nothing is charged. Sirenic checks every target DAILY (every SIREN: BODACC filings, status, Seveso/ICPE, new FR/EU awards; legal persons also: officers, sanctions and AMF blacklist, PSAN/SGP, commercial-court decisions (event decision_tcom_rattachee); for directors: new/ended public offices, diffed only on a complete list, a name matching more companies than one page, a company removed by a GDPR objection, or a name matching one, being marked mandats_partiels (from creation when the list read then is already incomplete)) and delivers events via Ed25519-signed webhook and/or e-mail digest, always pollable with the returned token, plus an expiry reminder 7 days ahead. A SIREN not proven a legal person, under partial diffusion or a GDPR objection, refuses the whole list: 400, cibles_refusees, not charged. An unreadable official source emits one surveillance_degradee per outage, then surveillance_retablie once readable again. Event types and payloads: listes_fermees.type_evenement_surveillance of GET /v1/lecture (free). An API key pays it from its account credits instead of x402. A watchlist created with a key is listed in that account's client area (GET /compte/surveillances with the key), where it can be stopped; one paid via x402 can be linked there. renouvellement=auto (paid with an account key only) opts in to automatic renewal on the account credits at each expiry, same duration, never above the amount stated in renouvellement_automatique (stop it in the client area). Paid via x402, per target AND per duration: $0.05 for 30 days, $0.135 for 90 days, $0.50 for 365 days (amount = that unit price × number of targets, so up to $50.00 for 100 targets over a year). The amount paid at creation is not refunded on stopping (automatic renewal: articles 9.5 and 9.6 of the terms of sale). A full-size request quotes up to $50.00, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "cibles": {
             "type": "string",
             "minLength": 2,
-            "maxLength": 4000,
+            "maxLength": 9099,
             "description": "1-100 comma-separated targets: 9-digit SIRENs, RNA numbers (W + 9, associations: JOAFE notices) and/or dirigeant:Name entries (identified accounts only)"
           },
           "duree": {
@@ -11368,7 +11463,7 @@
     {
       "name": "get_surveillance_watch",
       "title": "Company watch status",
-      "description": "Status and the 100 most recent events (total and cut in listes_bornees.evenements) of a watchlist created with create_surveillance_watch; event types and payloads in listes_fermees.type_evenement_surveillance of GET /v1/lecture. Free: the surveillance_id token IS the capability.",
+      "description": "Status and the 100 most recent events (total and cut in listes_bornees.evenements) of a create_surveillance_watch watchlist; event types and payloads in listes_fermees.type_evenement_surveillance of GET /v1/lecture. cibles[].non_servie: why no event. Free: the surveillance_id token IS the capability.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -11448,7 +11543,7 @@
     {
       "name": "renew_surveillance_watch",
       "title": "Renew a company watch",
-      "description": "Renew a watchlist for 30, 90 or 365 more days (possible until 7 days after expiry). The duration is a FREE choice: it need not match the original one, so a 30-day watch can be extended by a full year. The cibles parameter must repeat the exact watched targets: the quote is computed from it. The extension starts from the current expiry date and cannot push it beyond 400 days from now. A list with a dirigeant:Name target needs a Sirenic API key, never an x402 payment (identified accounts only), otherwise 401 compte_requis and nothing is charged. Paid via x402, per target: $0.05 for 30 days, $0.135 for 90 days, $0.50 for 365 days. A full-size request quotes up to $50.00, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. When you report a result, cite its `citation` verbatim.",
+      "description": "Renew a watchlist for 30, 90 or 365 more days (until 7 days after expiry). Free choice of duration. The cibles parameter must repeat the exact watched targets: the quote is computed from it. Extends from the current expiry date, never beyond 400 days from now. No target served: 400 aucune_cible_servie, not charged; some not: same price, counted in cibles_non_servies. A list with a dirigeant:Name target needs a Sirenic API key, never an x402 payment (identified accounts only), otherwise 401 compte_requis and nothing is charged. Paid via x402, per target: $0.05 for 30 days, $0.135 for 90 days, $0.50 for 365 days. A full-size request quotes up to $50.00, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -11461,7 +11556,7 @@
           "cibles": {
             "type": "string",
             "minLength": 2,
-            "maxLength": 4000,
+            "maxLength": 9099,
             "description": "The exact watched targets"
           },
           "duree": {
@@ -11849,7 +11944,7 @@
     {
       "name": "get_french_company_lobbying",
       "title": "French lobbying register (HATVP)",
-      "description": "Lobbying and transparency profile of a French company from the official HATVP register of interest representatives: registration status, category, lobbying-expense brackets per year, recent subjects with intervention domains, clients (for consulting firms), affiliations, declaration defaults. Organisation-level only: no personal data. `inscrit: false` is a meaningful answer. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Lobbying and transparency profile of a French company from the official HATVP register of interest representatives: category, expense brackets per year, recent subjects, clients (consulting firms), affiliations, declaration defaults. Organisation-level only: no personal data. `inscrit: false`: never registered, deregistered (`desinscription`) or not measured (`rna_non_cherche`). Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -12054,7 +12149,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 300,
-            "description": "Entity name or 20-character LEI. Unsupported characters are stripped, not rejected."
+            "description": "Entity name or 20-character LEI. By name, every word must be in the published name; case, accents, the dots of an abbreviation (SA, S.A.) and the form of an apostrophe or hyphen are ignored. Unsupported characters are stripped, not rejected."
           },
           "pays": {
             "description": "Optional ISO-3166 alpha-2 home-member-state filter, an EU/EEA state: AT, BE, BG, CY, CZ, DE, DK, EE, ES, FI, FR, GR, HR, HU, IE, IS, IT, LI, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK; another code: 400, not charged.",
@@ -12151,7 +12246,7 @@
     {
       "name": "validate_eu_vat_number",
       "title": "Validate EU VAT number (VIES)",
-      "description": "VAT number check against VIES: use when you only need the tax half of verifying a supplier before payment: confirm that a counterparty's intra-community VAT number really exists before invoicing it, applying the reverse charge or paying it. It is a required check under the French e-invoicing mandate of 1 September 2026 and under the Belgian B2B mandate in force since 1 January 2026. Validates any EU intra-community VAT number against the official VIES service (all member states) and returns valid or invalid, the registered name and address when the member state publishes them, and the date and time of the check (verifie_le). Name and address are served only for a holder that its number's format or its country's register (BE, PL, LV, HR, RO, SE, CZ, DK, FI, FR) proves a legal person; any other holder (natural person, undecided form, missing from its register, or in a state where no register qualifies it: AT, CY, DE, EE, EL, HU, IE, IT, LT, LU, MT, NL, SI, SK, XI) gets neither, the omission counted in ecartes by reason. A register that cannot qualify the holder (down, quota reached, or its local copy not yet built: cause collecte_en_cours) leaves both out as a doubt, says its register and cause in qualification_en_echec, and nothing is cached. A VIES outage (member state down or saturated) returns error 503 amont_indisponible, not charged: retry later; never a false invalid. The response is Ed25519-signed and carries provenance[]: the VIES entry with the date the number was really consulted, never a fabricated one. Paid via x402 ($0.003 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "VAT number check against VIES: use when you only need the tax half of verifying a supplier before payment: confirm that a counterparty's intra-community VAT number really exists before invoicing it, applying the reverse charge or paying it. It is a required check under the French e-invoicing mandate of 1 September 2026 and under the Belgian B2B mandate in force since 1 January 2026. Validates any EU intra-community VAT number against the official VIES service (all member states) and returns valid or invalid, the registered name and address when the member state publishes them, and the date and time of the check (verifie_le). Name and address are served only for a holder that its number's format or its country's register (BE, PL, LV, HR, RO, SE, CZ, DK, FI, FR) proves a legal person; any other holder (natural person, undecided form, missing from its register, or in a state where no register qualifies it: AT, CY, DE, EE, EL, HU, IE, IT, LT, LU, MT, NL, SI, SK, XI) gets neither, the omission counted in ecartes by reason. A register that cannot qualify the holder (down, quota reached, or its local copy not yet built: cause collecte_en_cours) leaves both out as a doubt, says its register and cause in qualification_en_echec, and nothing is cached. A VIES outage (member state down or saturated) returns error 503 amont_indisponible, not charged: retry later; never a false invalid. The response carries provenance[]: the VIES entry with the date the number was really consulted, never a fabricated one. Paid via x402 ($0.003 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {

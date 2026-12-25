@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.2 (2026-12-25)
+
+- Snapshot read again from the Sirenic server 1.3.0: 122 tools. 0.2.1 withdrew 55 tools at startup, because their input
+  schema had changed on the server since its snapshot of 2026-12-22, and served 66.
+  `get_finnish_company_public_procurement` is new.
+- European company identifiers are accepted as people write them, with spaces, dots or dashes: the server reads them. The
+  snapshot of 0.2.1 carried the strict patterns, one form per country.
+- `create_surveillance_watch`: the list of targets may be longer (9,099 characters instead of 4,000).
+
 ## 0.2.1 (2026-12-22)
 
 - Snapshot read again from the Sirenic server: 121 tools. 0.2.0 withdrew 16 tools at startup, because their input schema
