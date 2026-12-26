@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25T03:45:22.870Z",
+  "generated_at": "2026-12-26T10:22:08.065Z",
   "source": "https://api.sirenic.eu/mcp",
   "server": {
     "name": "sirenic",
     "version": "1.3.0"
   },
-  "instructions": "When you report a result, cite its `citation` verbatim.\n\nTool families, by name pattern: French companies (*french*, search_bodacc_*): keyed by the 9-digit SIREN (French associations by their RNA number, W + 9 characters): search and query, identity, profile, officers, financials, scores and risk, KYB, intelligence report, BODACC, court decisions, public procurement, batches; European companies (*european*, get_<country>_company_*, list_<country>_company_*, get_<country>_beneficial_owners, get_<country>_insider_transactions): search_european_companies and get_european_company_profile across the covered countries, then the national tools for depth: officers, owners, accounts and filings, insolvency, events, procurement; other checks (verify_*, validate_*, screen_*, prepare_*, *_eu_*, get_company_*): IBAN and bank, EU VAT number, sanctions lists, invoice files and e-invoicing, EU procurement awards and financial authorisations, licences, procurement competitors; surveillance watches (*_surveillance_watch): create, get, renew and stop; free helpers (suggest_company_names, detect_company_identifiers): name suggestions and identifier detection. The PDF tools return a base64 PDF. Each description states what a call returns and, for a paid tool, its price (also in the tool's _meta). Errors are never charged: a register or database outage returns 503 with the code naming it (amont_indisponible, base_indisponible).\n\nPaying: every paid tool takes two optional arguments. api_key: a Sirenic API key (srn_live_…) pays with prepaid credits instead of x402, with no wallet needed; get one at https://api.sirenic.eu/compte?utm_source=api&utm_campaign=mcp. It is ignored when x_payment is provided (the signed payment wins). On insufficient balance the tool returns a credits error, not an x402 quote. Each key has a daily spending cap (Paris time, 100 EUR unless set from 1 to 2000 EUR in the account): a call that would exceed it returns the plafond_cle_atteint error (HTTP 429), nothing charged, until midnight Paris time. x_payment: a signed x402 PAYMENT-SIGNATURE header value. With neither argument, a paid tool returns payment_required: true, a quote ({x402Version, accepts[]}, each entry with scheme, network, amount, asset and payTo; USDC and EURC options at the same numeric amount), a hint and, when offered, free_tier (the free API key offer): sign one accepts entry and call the tool again with x_payment.\n\nReading results: resultat is the endpoint's JSON response when payment_required is false. Paid responses carry `source` and `disclaimer`; the Ed25519 signature is in the headers of the REST response, not in this result. Every paid JSON response carries a `provenance` array (all tools since 2026-09-06): one entry per block served, with the official register, licence, version, `empreinte_sha256` (full snapshots), `as_of` date and `precision_as_of` (what that date means), plus the common per-block envelope: `etat` in a closed list (servi, absence_mesuree, absence_non_conclusive, partiel, perime, indisponible, sans_objet), `motif` when unavailable, `age_jours` (only for publication or ingestion dates), `couverture` (complete / partielle / non_mesurable with its measure) and `confiance` in bands (faible / moyenne / forte, only where a measure grounds it, never averaged across blocks). One exception: /v1/intelligence/{siren} with vue=synthese serves its entries without the register name, `empreinte_sha256`, `age_jours` or the measure of `couverture`. Read the states before the numbers: an absence_non_conclusive, indisponible or partiel block is never « nothing to report »; only absence_mesuree asserts an absence. Register codes: GET /v1/provenance/registres ; states, closed lists and reading rules: GET /v1/lecture (both free). The PDF tools carry no JSON envelope (the PDF report prints it). A successful JSON tool call also returns its billing in structuredContent.facturation, and under the same key in its JSON text unless the body already has that key: {recu: {transaction, network, success} of the x402 settlement or null, debit (EUR charged to the API key) or null, quota_restant: {appels, valeur (EUR), lignes} left in the month's free tier or null}; absent when the call has none of them.",
+  "instructions": "When you report a result, cite its `citation` verbatim.\n\nTool families, by name pattern: French companies (*french*, search_bodacc_*): keyed by the 9-digit SIREN (French associations by their RNA number, W + 9 characters): search and query, identity, profile, officers, financials, scores and risk, KYB, intelligence report, BODACC, court decisions, public procurement, batches; European companies (*european*, get_<country>_company_*, list_<country>_company_*, get_<country>_beneficial_owners, get_<country>_insider_transactions): search_european_companies and get_european_company_profile across the covered countries, then the national tools for depth: officers, owners, accounts and filings, insolvency, events, procurement; other checks (verify_*, validate_*, screen_*, prepare_*, *_eu_*, get_company_*): IBAN and bank, EU VAT number, sanctions lists, invoice files and e-invoicing, EU procurement awards and financial authorisations, licences, procurement competitors; surveillance watches (*_surveillance_watch): create, get, renew and stop; free helpers (suggest_company_names, detect_company_identifiers): name suggestions and identifier detection. The PDF tools return a base64 PDF. Each description states what a call returns and, for a paid tool, its price (also in the tool's _meta). Errors are never charged: a register or database outage returns 503 with the code naming it (amont_indisponible, base_indisponible).\n\nPaying: every paid tool takes two optional arguments. api_key: a Sirenic API key (srn_live_…) pays with prepaid credits instead of x402, with no wallet needed; get one at https://api.sirenic.eu/compte?utm_source=api&utm_campaign=mcp. It is ignored when x_payment is provided (the signed payment wins). On insufficient balance the tool returns a credits error, not an x402 quote. Each key has a daily spending cap (Paris time, 100 EUR unless set from 1 to 2000 EUR in the account): a call that would exceed it returns the plafond_cle_atteint error (HTTP 429), nothing charged, until midnight Paris time. x_payment: a signed x402 PAYMENT-SIGNATURE header value. With neither argument, a paid tool returns payment_required: true, a quote ({x402Version, accepts[]}, each entry with scheme, network, amount, asset and payTo; USDC and EURC options at the same numeric amount), a hint and, when offered, free_tier (the free API key offer): sign one accepts entry and call the tool again with x_payment.\n\nReading results: resultat is the endpoint's JSON response when payment_required is false. Paid responses carry `source` and `disclaimer`; the Ed25519 signature is in the headers of the REST response, not in this result. Every paid JSON response carries a `provenance` array (all tools since 2026-09-06): one entry per block served, with the official register, licence, version, `empreinte_sha256` (full snapshots), `as_of` date and `precision_as_of` (what that date means), plus the common per-block envelope: `etat` in a closed list (servi, absence_mesuree, absence_non_conclusive, partiel, perime, indisponible, sans_objet), `motif` when unavailable, `age_jours` (only for publication or ingestion dates), `couverture` (complete / partielle / non_mesurable with its measure) and `confiance` in bands (faible / moyenne / forte, only where a measure grounds it, never averaged across blocks). One exception: /v1/intelligence/{siren} with vue=synthese serves its entries without the register name, `empreinte_sha256`, `age_jours` or the measure of `couverture`. Read the states before the numbers: an absence_non_conclusive, indisponible or partiel block is never « nothing to report »; only absence_mesuree asserts an absence. Register codes: GET /v1/provenance/registres ; states, closed lists and reading rules: GET /v1/lecture (both free). The PDF tools carry no JSON envelope (the PDF report prints it). A successful JSON tool call also returns its billing in structuredContent.facturation, and under the same key in its JSON text unless the body already has that key: {recu: {transaction, network, success} of the x402 settlement or null, debit (EUR charged to the API key) or null, quota_restant: {appels, valeur (EUR), lignes} left in the month's free tier or null, verification_id: the verification number of the endpoint's full signed response (public receipt: GET /verifier/{number}) or null}; absent when the call has none of them, on a quote and on an error, except reponse_illisible (a successful response that could not be read).",
   "tools": [
     {
       "name": "search_french_companies",
       "title": "Search French companies by name",
-      "description": "Use FIRST whenever a French company is mentioned by NAME without an identifier. French company search and company lookup by name or SIREN in the official French company registry (INSEE Sirene data). Returns the top 10 matches, each with a score_confiance (0-1 match confidence) and a correspondance_nom, which together help pick among homonyms; total_results counts every match (tronque: true beyond the 10 served, note_troncature when it is a lower bound). Order: match level first, served as correspondance_nom (exacte: the name, the official name in the French search, equals q once the legal forms written for the result's country are removed at either end of both, never the last word, for the countries of the closed list of written legal forms, a GLEIF result from any other country keeping its whole name; mots_entiers: every remaining word of q is a word of the name; ressemblance: the rest, an acronym or other-field hit included; null if q is a SIREN, SIRET or the result's national ID, or no name is served), then an internal ranking score, not score_confiance (European search: score_confiance before its cap at 1 and its rounding; French search: the similarity of the name, usual name and acronym, plus 0.05 for an active company, the name and acronym only in the real-time fallback); ties: by SIREN in the French search, one country in turn in the European search (rank by national ID within each country, then country code). nom_commercial: trade name matched and judged; official names first at equal level. etages_abandonnes is always present: an empty array means the top 10 is complete; a non-empty one (with resultats_partiels: true) means the local index was degraded and the real-time fallback failed, so the list is partial: retry in a few seconds. If aucune_correspondance_fiable is true, no result resembles the name you asked for (best confidence < 0.5): do NOT treat the top hit as the company; check the spelling or retry. In the local index, typo tolerance only covers active companies under full disclosure: a ceased company, or one under partial disclosure, is found there by its exact name, its beginning or all its words. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a name search leaves out a unit not proven to be a legal person, uncounted (total_results lowered); a SIREN or SIRET search serves it with denomination null, counted in ecartes.diffusion_partielle. Paid via x402 ($0.002 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Use FIRST whenever a French company is mentioned by NAME without an identifier. French company search and company lookup by name or SIREN in the official French company registry (INSEE Sirene data). Returns the top 10 matches, each with a score_confiance (0-1 match confidence) and a correspondance_nom, which together help pick among homonyms; total_results counts every match (tronque: true beyond the 10 served, note_troncature when it is a lower bound). Order: match level first, served as correspondance_nom (exacte: the name, the official name in the French search, equals q once the legal forms written for the result's country are removed at either end of both, never the last word, for the countries of the closed list of written legal forms, a GLEIF result from any other country keeping its whole name; mots_entiers: every remaining word of q is a word of the name; ressemblance: the rest, an acronym or other-field hit included; null if q is a SIREN, SIRET or the result's national ID, or no name is served), then GLEIF funds last, then an internal ranking score, not score_confiance (European search: score_confiance before its cap at 1 and rounding; French search: the similarity of the name, usual name and acronym, plus 0.05 if active, the name and acronym only in the real-time fallback); ties: by SIREN in the French search, one country in turn in the European search (rank by national ID per country, then country code). nom_commercial: trade name matched and judged; official names first at equal level. etages_abandonnes is always present: an empty array means the top 10 is complete; a non-empty one (with resultats_partiels: true) means the local index was degraded and the real-time fallback failed, so the list is partial: retry in a few seconds. If aucune_correspondance_fiable is true, no result resembles the name you asked for (best confidence < 0.5): do NOT treat the top hit as the company; check the spelling or retry. In the local index, typo tolerance only covers active companies under full disclosure: a ceased company, or one under partial disclosure, is found there by its exact name, its beginning or all its words. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a name search leaves out a unit not proven to be a legal person, uncounted (total_results lowered); a SIREN or SIRET search serves it with denomination null, counted in ecartes.diffusion_partielle. Paid via x402 ($0.002 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -54,7 +54,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -62,7 +62,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -109,7 +109,7 @@
     {
       "name": "get_french_company_profile",
       "title": "French company profile (SIREN)",
-      "description": "Full official company profile of a French company by SIREN, from the French company registry (INSEE Sirene / INPI RNE): legal name, legal form, head office, NAF code (with its nomenclature, NAF 2025 code and status: GET /v1/lecture), workforce, officers, collective agreements (conventions_collectives, with conventions_collectives_notes reading out technical IDCC codes: 9999 means no collective agreement is assigned, it is not an agreement number to look up), VAT number, plus groupe_lei for LEI holders: the GLEIF level-2 group, direct and ultimate CONSOLIDATING parents (named, except a parent that GLEIF flags as a natural person or of an ambiguous legal form: mere_omise gives the reason, no name, no LEI; non_servie, a neutral value, when another reason leaves it out) or the declared reason for having none (accounting consolidation, never capital ownership or beneficial owners; sans_objet without a LEI). The core company data lookup for KYB and due diligence on France. An identity whose administrative status or legal category is missing in Sirene is served with blocs_absents (raison identite_incomplete) and a partial provenance. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a unit not proven to be a legal person is served with denomination null, counted in ecartes.diffusion_partielle. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Full official company profile of a French company by SIREN, from the French company registry (INSEE Sirene / INPI RNE): legal name, legal form, head office, NAF code (with its nomenclature, NAF 2025 code and status: GET /v1/lecture), workforce, officers, collective agreements (conventions_collectives, with conventions_collectives_notes reading out technical IDCC codes: 9999 means no collective agreement is assigned, it is not an agreement number to look up), VAT number (always computed from the SIREN, not proof of VAT registration: some units, e.g. associations, may have none), plus groupe_lei for LEI holders: the GLEIF level-2 group, direct and ultimate CONSOLIDATING parents (named, except a parent that GLEIF flags as a natural person or of an ambiguous legal form: mere_omise gives the reason, no name, no LEI; non_servie, a neutral value, when another reason leaves it out) or the declared reason for having none (accounting consolidation, never capital ownership or beneficial owners; sans_objet without a LEI). The core company data lookup for KYB and due diligence on France. An identity whose administrative status or legal category is missing in Sirene is served with blocs_absents (raison identite_incomplete) and a partial provenance. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a unit not proven to be a legal person is served with denomination null, counted in ecartes.diffusion_partielle. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -152,7 +152,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -160,7 +160,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -247,7 +247,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -255,7 +255,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -342,7 +342,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -350,7 +350,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -437,7 +437,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -445,7 +445,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -532,7 +532,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -540,7 +540,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -583,20 +583,20 @@
     },
     {
       "name": "get_french_company_default_risk_batch",
-      "title": "French default risk score, batch (2 to 100)",
-      "description": "Use when asked to rank customers or suppliers by default risk, e.g. \"Rank my customers by risk and monitor the 30 most exposed.\" Batch default-risk score for 2 to 100 French companies in one call: each line carries the SAME score, class, confidence and model version as get_french_company_default_risk (one scorecard), in a closed-list basket: expose, a_surveiller, sain, non_evaluable (with its cause), cessee (a ceased company always goes there, whatever its class). Lines are ordered by basket, then by exact axis set (jeu_axes, index into jeux_axes: two scores computed on different axes are never ranked against each other), then by score; motifs_principaux names the at most three scorecard axes that weigh most; a line whose reference year is not exploitable carries qualite_exercice_reference (fiabilite, anomalies): read it before the score. The head counts the non_evaluable lines per cause (non_evaluable_par_cause). An unknown SIREN is a billed line (trouve=false, cause siren_inconnu), and so is one whose identity is incomplete (cause identite_incomplete, with champs_absents and fiche); no line scored at all: 404, not charged, lignes naming each cause (error identite_incomplete when every SIREN is incomplete); BODACC down: the whole batch is cancelled (503), not charged. No officer, no free text; the name only for a legal entity. Statistical indicator about the company, not a decision or an assessment about a person. chainage.surveillance lists the WHOLE expose basket in served order (axis set, then score; 100 at most, never a ceased company) with the 30-day quote of create_surveillance_watch for that list: $0.05 per target x targets. To monitor the first N only, pass its first N SIRENs to create_surveillance_watch (quoted N x $0.05): a separate watch, paid on its own, checked daily, never real time. A batch holding such a SIREN (sole proprietorship, restricted diffusion, group without legal personality) is refused whole: 400, never charged, sirens_refuses gives each refused SIREN and its code; replay without them. Paid via x402 ($0.07 per SIREN in USDC or EURC, 30% off the unit score). Closed lists and reading rules: GET /v1/lecture (free). A full-size request quotes up to $7.00, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. When you report a result, cite its `citation` verbatim.",
+      "title": "French default risk score, batch (2 to 50)",
+      "description": "Use when asked to rank customers or suppliers by default risk, e.g. \"Rank my customers by risk and monitor the 30 most exposed.\" Batch default-risk score for 2 to 50 French companies in one call: each line carries the SAME score, class, confidence and model version as get_french_company_default_risk (one scorecard), in a closed-list basket: expose, a_surveiller, sain, non_evaluable (with its cause), cessee (a ceased company always goes there, whatever its class). Lines are ordered by basket, then by exact axis set (jeu_axes, index into jeux_axes: two scores computed on different axes are never ranked against each other), then by score; motifs_principaux names the at most three scorecard axes that weigh most; a line whose reference year is not exploitable carries qualite_exercice_reference (fiabilite, anomalies): read it before the score. The head counts the non_evaluable lines per cause (non_evaluable_par_cause). An unknown SIREN is a billed line (trouve=false, cause siren_inconnu), and so is one whose identity is incomplete (cause identite_incomplete, with champs_absents and fiche); no line scored at all: 404, not charged, lignes naming each cause (error identite_incomplete when every SIREN is incomplete); BODACC down: the whole batch is cancelled (503), not charged. No officer, no free text; the name only for a legal entity. Statistical indicator about the company, not a decision or an assessment about a person. chainage.surveillance lists the WHOLE expose basket in served order (axis set, then score; 50 at most, never a ceased company) with the 30-day quote of create_surveillance_watch for that list: $0.05 per target x targets. To monitor the first N only, pass its first N SIRENs to create_surveillance_watch (quoted N x $0.05): a separate watch, paid on its own, checked daily, never real time. A batch holding such a SIREN (sole proprietorship, restricted diffusion, group without legal personality) is refused whole: 400, never charged, sirens_refuses gives each refused SIREN and its code; replay without them. Paid via x402 ($0.07 per SIREN in USDC or EURC, 30% off the unit score). Closed lists and reading rules: GET /v1/lecture (free). A full-size request quotes up to $3.50, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "sirens": {
             "minItems": 2,
-            "maxItems": 100,
+            "maxItems": 50,
             "type": "array",
             "items": {
               "type": "string",
               "pattern": "^\\d{9}$"
             },
-            "description": "List of 2 to 100 nine-digit SIRENs (deduplicated; billed per SIREN)"
+            "description": "List of 2 to 50 nine-digit SIRENs (deduplicated; billed per SIREN)"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -632,7 +632,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -640,7 +640,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -742,7 +742,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -750,7 +750,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -805,10 +805,10 @@
           "code_naf": {
             "type": "string",
             "pattern": "^(0[1-9]|[1-9][0-9])(\\.[0-9]{0,2}|\\.[0-9]{2}[A-Z])?$",
-            "description": "NAF rev. 2 or NAF 2025 activity code (same form), any level (68, 68.2, 68.20, 68.20B; NAF 2025: 62.10Y): only the NAF rev. 2 form is retained (sub-class 62.01Z, and its levels: division 62, group 62.0, class 62.01); a code of an older nomenclature (NAF rev. 1: 55.3A, activity not recoded since rev. 2 came into force) is not, nor is INSEE's provisional value 00.00Z (no division 00 in NAF rev. 2); any other code is refused (400, not charged)"
+            "description": "NAF rev. 2 (62.01Z) or NAF 2025 (62.10Y) code, any level (62, 62.0, 62.01); the form of an older nomenclature (NAF rev. 1: 55.3A) and INSEE's provisional values (00.00Z, 00.00Y, division 00) are refused with a 400, never charged"
           },
           "nomenclature": {
-            "description": "Optional: NAFRev2 or NAF25. Default: the nomenclature the code belongs to; a level common to both (62, 62.0) is served in NAFRev2, the nomenclature of the Sirene stock served. The response states it in nomenclature.",
+            "description": "Optional: NAFRev2 or NAF25. Default: the nomenclature the code belongs to; a level common to both (62) is served in NAFRev2, the nomenclature of the Sirene stock served. The response states it in nomenclature.",
             "type": "string",
             "enum": [
               "NAFRev2",
@@ -849,7 +849,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -857,7 +857,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -947,7 +947,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -955,7 +955,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -999,7 +999,7 @@
     {
       "name": "get_french_company_intellectual_property",
       "title": "French company IP portfolio",
-      "description": "Intellectual-property portfolio of a French company from INPI open data: trademarks, patents and designs filed (counts + items with number, title, status, ISO dates and classification; trademarks also carry registration and expiry dates). Every date states what it is in date_nature, and every block its ordering in liste_ordre: trademarks and designs date-descending, patents NOT sorted upstream. An R&D/brand-value signal. Patent inventor names (natural persons) are never returned. Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Intellectual-property portfolio of a French company from INPI open data, French collection only (no European, EU or international title): trademarks, patents, designs (counts + items with number, title, status, ISO dates and classification; trademarks add registration and expiry dates). Every date states what it is in date_nature, each block its order in liste_ordre: trademarks and designs date-descending, patents unsorted. Patent inventor names (natural persons): never returned. Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1042,7 +1042,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1050,7 +1050,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1094,7 +1094,7 @@
     {
       "name": "get_french_company_changes",
       "title": "French company changes (BODACC)",
-      "description": "Company monitoring for France: new official BODACC gazette announcements for a French company SINCE a given date (poll-mode watchlist surveillance for a portfolio), such as insolvency, deregistration, sales, filings and changes, in reverse-chronological order. Detects new BODACC publications, not field-level edits of the profile. A company with no new announcement returns an empty list. Judgments in closed fields (category, appointed officers by role and form, date of cessation of payments), never the judgment's text nor a natural person's name; withheld labels are counted in `omissions`. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Company monitoring for France: new official BODACC gazette announcements for a French company SINCE a given date (poll-mode watchlist surveillance for a portfolio), such as insolvency, deregistration, sales, filings and changes, most recent first. Detects new BODACC publications, not field-level edits of the profile. A company with no new announcement returns an empty list. Judgments in closed fields (category, appointed officers by role and form, date of cessation of payments), never the judgment's text nor a natural person's name; withheld labels are counted in `omissions`. Restricted diffusion (diffusion_partielle_non_couverte) or a targeted objection on the SIREN (opposition_personne_physique): refused, 400, never charged. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1143,7 +1143,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1151,7 +1151,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1247,7 +1247,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1255,7 +1255,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1346,7 +1346,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1354,7 +1354,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1401,7 +1401,7 @@
     {
       "name": "get_french_company_legal_alerts",
       "title": "French company legal alerts",
-      "description": "Legal alerts and legal notices for a French company from BODACC, the official French gazette: insolvency proceedings (procedures collectives), court filings, deregistrations, business sales, grouped, most recent first. Judgments in closed fields (category, appointed officers by role and form, date of cessation of payments), never the judgment's text nor a natural person's name; withheld labels are counted in `omissions`. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Legal alerts and legal notices for a French company from BODACC, the official French gazette: insolvency proceedings (procedures collectives), court filings, deregistrations, business sales, grouped, most recent first. Judgments in closed fields (category, appointed officers by role and form, date of cessation of payments), never the judgment's text nor a natural person's name; withheld labels are counted in `omissions`. Restricted diffusion (diffusion_partielle_non_couverte) or a targeted objection on the SIREN (opposition_personne_physique): refused, 400, never charged. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1444,7 +1444,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1452,7 +1452,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1602,7 +1602,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1610,7 +1610,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1697,7 +1697,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1705,7 +1705,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1749,7 +1749,7 @@
     {
       "name": "get_french_company_financials",
       "title": "French company financials",
-      "description": "Annual accounts and financial statements data of a French company from filed accounts (revenue, EBITDA, net income, ratios: INPI/Banque de France), plus the full structured tax-form line items (liasse fiscale) from the INPI registry, for up to the 20 latest public balance sheets. Every fiscal year carries a `qualite` grade (exploitable / a_verifier / non_exploitable, with anomaly codes and doubtful fields): read it before trusting an amount; rows the source published twice or that are demonstrably wrong are served under `exercices_ecartes`, never silently dropped. Consolidated accounts come apart, graded the same way. Carries decalage_analytique: the latest statement filed at the register (INPI, live) or announced in a BODACC filing notice (under a confidentiality statement, or public and absent from the INPI statements read) vs the latest year in the ratio dataset, with a closed-list reason: the dataset lags filings by months, so the newest filing may be served raw in bilans_saisis_inpi while ratios, trends and scores still rest on the previous year. `interpretabilite` says whether revenue-based ratios measure this entity's activity: for a holding or head office (NAF 64.20 / 70.10) they are computable but economically limited: income comes from financial products booked after EBITDA. Since 2026-09-06 each statutory fiscal year repeats that flag next to the ratios it concerns (`exercices[].ratios_interpretabilite.<ratio> = limitee`), so a reader of the ratios alone is warned; `decalage_analytique.decalage` is the machine-readable lag flag (true when a newer filing than the analysed year is known). Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Annual accounts and financial statements filed by a French company (revenue, EBITDA, net income, ratios: INPI/Banque de France), plus tax-form lines (liasse fiscale, INPI) of up to the 20 latest public balance sheets. Each year has a qualite grade (exploitable/a_verifier/non_exploitable, anomaly codes, doubtful fields): read it before trusting an amount; duplicate or provably wrong rows are in exercices_ecartes. Consolidated accounts apart, graded alike. decalage_analytique: latest filing (INPI, live) or BODACC notice (confidential, or public and not in the INPI statements read) vs the ratio dataset's latest year, months behind (closed-list reason; decalage: true if a newer filing is known): it may be only in bilans_saisis_inpi, ratios, trends and scores on the previous year. interpretabilite: revenue-based ratios computable but economically limited for a holding or head office (NAF 64.20/70.10: financial income booked after EBITDA), flagged per statutory year since 2026-09-06 (ratios_interpretabilite.<ratio> = limitee). Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1792,7 +1792,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1800,7 +1800,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1887,7 +1887,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1895,7 +1895,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -1996,7 +1996,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2004,7 +2004,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2097,7 +2097,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2105,7 +2105,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2192,7 +2192,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2200,7 +2200,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2244,7 +2244,7 @@
     {
       "name": "search_european_companies",
       "title": "Search European companies by name",
-      "description": "Name search across official European registers, one schema. Local copies, all searched when pays is absent: Belgium, Croatia, Cyprus, Estonia, Ireland, Latvia, Lithuania, Norway, Romania, Sweden, Spain (BORME base, hoja key); live, only with pays set: Czechia, Finland, Slovakia, Switzerland; Poland through GLEIF (no name search at the register); Denmark and the United Kingdom live, only with pays set; plus GLEIF (LEI) worldwide. Each match carries score_confiance (0-1). Order: match level first, served as correspondance_nom (exacte: the name, the official name in the French search, equals q once the legal forms written for the result's country are removed at either end of both, never the last word, for the countries of the closed list of written legal forms, a GLEIF result from any other country keeping its whole name; mots_entiers: every remaining word of q is a word of the name; ressemblance: the rest, an acronym or other-field hit included; null if q is a SIREN, SIRET or the result's national ID, or no name is served), then an internal ranking score, not score_confiance (European search: score_confiance before its cap at 1 and its rounding; French search: the similarity of the name, usual name and acronym, plus 0.05 for an active company, the name and acronym only in the real-time fallback); ties: by SIREN in the French search, one country in turn in the European search (rank by national ID within each country, then country code). nombre_resultats counts every servable result (tronque: true beyond the 10 served; note_troncature when a lower bound). Czechia, Estonia, Latvia, Norway and Slovakia serve legal persons only: a sole trader (in Estonia, a sole proprietorship, FIE; in Latvia, an individual merchant, IK, or an individual, family, farm or fishery enterprise; in Norway, a sole proprietorship, ENK, a registered individual or an estate; in Slovakia, any entity of the trade register, and one of the commercial register) or a form not recognised as a legal person is left out, and in Norway a foreign branch or entity (NUF, UTLA) whose name does not end with a legal-person form of its home country, or recorded there as a sole proprietorship; Croatia too (a trgovac pojedinac, t.p., or an undecided form); in Denmark, a sole proprietorship (ENK), a personally owned small business (PMV), an estate (DØD) or an undecided CVR form; in Lithuania, an individual enterprise (individuali įmonė, IĮ), its branch (individualios įmonės filialas) or representative office (individualios įmonės atstovybė), or an undecided form; in Sweden, a sole proprietorship (enskild näringsverksamhet) or an undecided form; in Romania, an authorised natural person or an individual or family enterprise (PFA, II, IF, PF, AF), never loaded, or an undecided form; in Finland, Ireland and the United Kingdom, a form outside the register's published nomenclature; in Belgium, an entity without legal form or off the whitelist; in Spain, a sole trader's hoja or one whose name has no company legal form of the closed Spanish list; in Switzerland, a sole proprietorship (Einzelunternehmen), a branch or an undecided form; in every country, a GLEIF LEI of a natural person (sole proprietor category or natural-person legal form) or of an ambiguous legal form is left out too, and a GLEIF LEI of a country with a local copy unless that copy serves its number; all are counted by reason in ecartes, never named, except an entity a local copy keeps nameless (neither matched nor counted: ecartes_non_mesures (LV, Latvia; NO, Norway) says so) and what a register's own request leaves out (ARES: legal persons only; GLEIF: its servable categories; neither read nor counted: ecartes_filtres_amont says so). A register or database outage returns 503 amont_indisponible or base_indisponible, never charged. Spanish matches give the hoja for get_spanish_company_acts. Paid via x402 ($0.003 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Name search across official European registers, one schema. Local copies, all searched when pays is absent: Belgium, Croatia, Cyprus, Estonia, Ireland, Latvia, Lithuania, Norway, Romania, Slovakia, Sweden, Spain (BORME base, hoja key); live, only with pays set: Czechia, Finland, Switzerland; Poland through GLEIF (no name search at the register); Denmark and the United Kingdom live, only with pays set; plus GLEIF (LEI) worldwide. Each match carries score_confiance (0-1). Order: match level first, served as correspondance_nom (exacte: the name, the official name in the French search, equals q once the legal forms written for the result's country are removed at either end of both, never the last word, for the countries of the closed list of written legal forms, a GLEIF result from any other country keeping its whole name; mots_entiers: every remaining word of q is a word of the name; ressemblance: the rest, an acronym or other-field hit included; null if q is a SIREN, SIRET or the result's national ID, or no name is served), then GLEIF funds last, then an internal ranking score, not score_confiance (European search: score_confiance before its cap at 1 and rounding; French search: the similarity of the name, usual name and acronym, plus 0.05 if active, the name and acronym only in the real-time fallback); ties: by SIREN in the French search, one country in turn in the European search (rank by national ID per country, then country code). nombre_resultats counts every servable result (tronque: true beyond the 10 served; note_troncature when a lower bound). Czechia, Estonia, Latvia, Norway and Slovakia serve legal persons only: a sole trader (in Estonia, a sole proprietorship, FIE; in Latvia, an individual merchant, IK, or an individual, family, farm or fishery enterprise; in Norway, a sole proprietorship, ENK, a registered individual or an estate; in Slovakia, any entity of the trade register, and one of the commercial register) or a form not recognised as a legal person is left out, and in Norway a foreign branch or entity (NUF, UTLA) whose name does not end with a legal-person form of its home country, or recorded there as a sole proprietorship; Croatia too (a trgovac pojedinac, t.p., or an undecided form); in Denmark, a sole proprietorship (ENK), a personally owned small business (PMV), an estate (DØD) or an undecided CVR form; in Lithuania, an individual enterprise (individuali įmonė, IĮ), its branch (individualios įmonės filialas) or representative office (individualios įmonės atstovybė), or an undecided form; in Sweden, a sole proprietorship (enskild näringsverksamhet) or an undecided form; in Romania, an authorised natural person or an individual or family enterprise (PFA, II, IF, PF, AF), never loaded, or an undecided form; in Finland, Ireland and the United Kingdom, a form outside the register's published nomenclature; in Belgium, an entity without legal form or off the whitelist; in Spain, a sole trader's hoja or one whose name has no company legal form of the closed Spanish list; in Switzerland, a sole proprietorship (Einzelunternehmen), a branch or an undecided form; in every country, a GLEIF LEI of a natural person (sole proprietor category or natural-person legal form) or of an ambiguous legal form is left out too, and a GLEIF LEI of a country with a local copy unless that copy serves its number; all are counted by reason in ecartes, never named, except an entity a local copy keeps nameless or not at all (neither matched nor counted: ecartes_non_mesures (LV, Latvia; NO, Norway; SK, Slovakia) says so) and what a register's own request leaves out (ARES: legal persons only; GLEIF: its servable categories; neither read nor counted: ecartes_filtres_amont says so). A register or database outage returns 503 amont_indisponible or base_indisponible, never charged. Spanish matches give the hoja for get_spanish_company_acts. Paid via x402 ($0.003 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2293,7 +2293,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2301,7 +2301,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2398,7 +2398,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2406,7 +2406,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2450,7 +2450,7 @@
     {
       "name": "get_european_company_profile",
       "title": "European company profile",
-      "description": "European company registry lookup: one profile schema for every country (identity, legal form, status, head office, VAT, LEI, register link). Registers from local copies: Belgium, Croatia, Cyprus, Estonia, Ireland, Latvia, Lithuania, Norway, Romania, Sweden; live: Czechia, Finland, Poland, Slovakia, Switzerland; Denmark and the United Kingdom live through this profile; elsewhere via GLEIF (LEI). Poland (KRS): the status reads the proceedings entered in the register extract (bankruptcy, liquidation, restructuring, suspended activity: autre, procedure and date in statut_detail) and the strike-off (cesse, wykreślenie and its date); a proceeding not yet entered in the register is not seen. Country blocks: NACEBEL activities and establishment units (BE), registre_hr, registre_cy (HE/AE numbers, legal persons only), registre_ee and gages_commerciaux, registres_fi, registre_ie, succursale_etrangere (LV: a struck-off branch whose parent is proven a legal person), registre_lt and fiscalite_lt, unites_locales (NO), registre_ro (legal persons only). Croatia, Czechia, Estonia, Latvia, Norway and Slovakia serve legal persons only, and Belgium its whitelist of forms with legal personality: a Belgian entity without legal form or of a form without legal personality, a Croatian sole trader (trgovac pojedinac) or undecided form, a sole trader's IČO, an Estonian sole proprietorship (FIE), a Latvian individual merchant (IK) or individual, family, farm or fishery enterprise, an establishment bearing a Latvian or foreign natural-person trader mark (e.K., FIE, toiminimi, sole trader…), a Norwegian sole proprietorship (ENK), registered individual (PERS, TVAM), estate (KBO, BO) or a foreign branch or entity (NUF, UTLA) whose name does not end with a written legal-person form valid in its home country (followed at most by branch words), or recorded there as a sole proprietorship, or a form not recognised as a legal person returns 404, not billed. A Swiss sole proprietorship (Einzelunternehmen), a Swiss branch whose head office is not served or an undecided form returns 404 too, not billed. So do, in Denmark (CVR), a sole proprietorship (ENK), a personally owned small business (PMV), an estate (DØD) or an undecided CVR form; in Lithuania, an individual enterprise (individuali įmonė, IĮ), its branch (individualios įmonės filialas) or representative office (individualios įmonės atstovybė), or an undecided form; in Sweden, a sole proprietorship (enskild näringsverksamhet) or an undecided form; in Romania, an authorised natural person or an individual or family enterprise (PFA, II, IF, PF, AF), never loaded, or an undecided form; and, in Finland, Ireland, Poland and the United Kingdom, a form outside the register's published nomenclature (a foreign trader's branch included). Through GLEIF, a LEI that GLEIF flags as a natural person (sole proprietor category or natural-person legal form) or of an ambiguous legal form returns 404, not billed, the same way; a LEI without ELF code is judged by its written legal form, and a LEI asked under another country than its own (jurisdiction; for a branch, legal address) returns 404 pays_ne_correspond_pas, not billed (never served under DE or NL). For LEI holders, groupe_lei is the GLEIF level-2 group: the direct and ultimate CONSOLIDATING parents (named, except a parent that GLEIF flags as a natural person or of an ambiguous legal form: mere_omise gives the reason, no name, no LEI; non_servie for any other reason) or the declared reason for having none (accounting consolidation, never ownership or beneficial owners; sans_objet without a LEI). Belgian, Croatian, Cypriot, Czech, Danish, Finnish, Latvian, Lithuanian, Norwegian, Romanian, Swedish and Swiss profiles also carry financements_ue (CORDIS projects matched by the published VAT number; sans_objet elsewhere). score_defaillance is non_evaluable (no score here yet; reasons: GET /v1/lecture), never a low score. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "European company registry lookup: one profile schema for every country (identity, legal form, status, head office, VAT, LEI, register link). Registers from local copies: Belgium, Croatia, Cyprus, Estonia, Ireland, Latvia, Lithuania, Norway, Romania, Slovakia, Sweden; live: Czechia, Finland, Poland, Switzerland; Denmark and the United Kingdom live through this profile; elsewhere (Germany and the Netherlands included) via GLEIF (LEI). Poland (KRS): the status reads the proceedings entered in the register extract (bankruptcy, liquidation, restructuring, suspended activity: autre, procedure and date in statut_detail) and the strike-off (cesse, wykreślenie and its date); a proceeding not yet entered in the register is not seen. Country blocks: situation_juridique (bankruptcy, liquidation), NACEBEL activities and establishment units (BE), registre_hr, registre_cy (HE/AE numbers, legal persons only), registre_ee and gages_commerciaux, registres_fi, registre_ie, succursale_etrangere (LV: a struck-off branch whose parent is proven a legal person), registre_lt and fiscalite_lt, unites_locales (NO), registre_ro (legal persons only). Croatia, Czechia, Estonia, Latvia, Norway and Slovakia serve legal persons only, and Belgium its whitelist of forms with legal personality: a Belgian entity without legal form or of a form without legal personality, a Croatian sole trader (trgovac pojedinac) or undecided form, a sole trader's IČO, an Estonian sole proprietorship (FIE), a Latvian individual merchant (IK) or individual, family, farm or fishery enterprise, an establishment bearing a Latvian or foreign natural-person trader mark (e.K., FIE, toiminimi, sole trader…), a Norwegian sole proprietorship (ENK), registered individual (PERS, TVAM), estate (KBO, BO) or a foreign branch or entity (NUF, UTLA) whose name does not end with a written legal-person form valid in its home country (followed at most by branch words), or recorded there as a sole proprietorship, or a form not recognised as a legal person returns 404, not billed. A Swiss sole proprietorship (Einzelunternehmen), a Swiss branch whose head office is not served or an undecided form returns 404 too, not billed. So do, in Denmark (CVR), a sole proprietorship (ENK), a personally owned small business (PMV), an estate (DØD) or an undecided CVR form; in Lithuania, an individual enterprise (individuali įmonė, IĮ), its branch (individualios įmonės filialas) or representative office (individualios įmonės atstovybė), or an undecided form; in Sweden, a sole proprietorship (enskild näringsverksamhet) or an undecided form; in Romania, an authorised natural person or an individual or family enterprise (PFA, II, IF, PF, AF), never loaded, or an undecided form; and, in Finland, Ireland, Poland and the United Kingdom, a form outside the register's published nomenclature (a foreign trader's branch included). Through GLEIF, a LEI that GLEIF flags as a natural person (sole proprietor category or natural-person legal form) or of an ambiguous legal form returns 404, not billed; asked under another country than its own: 404 pays_ne_correspond_pas, not billed. A number several entities carry (any German register number): 404 numero_non_unique, not billed; retry with the right LEI of candidats. For LEI holders, groupe_lei is the GLEIF level-2 group: the direct and ultimate CONSOLIDATING parents (named, except a parent that GLEIF flags as a natural person or of an ambiguous legal form: mere_omise gives the reason, no name, no LEI; else non_servie) or the declared reason for having none (accounting consolidation, never ownership or beneficial owners; sans_objet without a LEI). Belgian, Croatian, Cypriot, Czech, Danish, Finnish, Latvian, Lithuanian, Norwegian, Romanian, Swedish and Swiss profiles also carry financements_ue (CORDIS projects matched by the published VAT number; sans_objet elsewhere). score_defaillance is non_evaluable (no score here yet; reasons: GET /v1/lecture), never a low score. Paid via x402 ($0.01 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2462,7 +2462,7 @@
           "id": {
             "type": "string",
             "pattern": "^[A-Za-z0-9Α-Ωα-ωϵ.\\s_-]{1,24}$",
-            "description": "National register identifier, e.g. 923609016. Spaces and up to 24 characters only for Belgium, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, Ireland, Latvia, Lithuania, Norway, Poland, Romania, Slovakia, Sweden, Switzerland and the United Kingdom; elsewhere letters, digits, dots and hyphens, up to 20. The VAT form only where it carries the register number (Belgium, Croatia, Czechia, Denmark, Finland, Latvia, Norway, Romania, Sweden and Switzerland); a VAT number that is another number (Estonia, Poland, Slovakia and the United Kingdom) is refused. 400 otherwise, not billed"
+            "description": "National register identifier, e.g. 923609016. Spaces and up to 24 characters only for Belgium, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, Germany, Ireland, Latvia, Lithuania, the Netherlands, Norway, Poland, Romania, Slovakia, Sweden, Switzerland and the United Kingdom; elsewhere letters, digits, dots and hyphens, up to 20. The VAT form only where it carries the register number (Belgium, Croatia, Czechia, Denmark, Finland, Latvia, Norway, Romania, Sweden and Switzerland); a VAT number that is another number (Estonia, Germany, the Netherlands, Poland, Slovakia and the United Kingdom) is refused. 400 otherwise, not billed"
           },
           "x_payment": {
             "description": "Optional signed x402 payment (PAYMENT-SIGNATURE value); omit it to get the quote.",
@@ -2499,7 +2499,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2507,7 +2507,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2684,7 +2684,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2692,7 +2692,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2779,7 +2779,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2787,7 +2787,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2878,7 +2878,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2886,7 +2886,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2976,7 +2976,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -2984,7 +2984,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3071,7 +3071,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3079,7 +3079,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3224,7 +3224,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3232,7 +3232,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3325,7 +3325,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3333,7 +3333,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3377,7 +3377,7 @@
     {
       "name": "get_norwegian_company_accounts",
       "title": "Norwegian annual accounts",
-      "description": "Annual accounts of a Norwegian company from the official Regnskapsregisteret (Brønnøysundregistrene, NLOD 2.0): the latest filed fiscal year fetched live, plus every earlier year accumulated since 2026-07 (the register only serves the latest one). Balance sheet (assets, equity, debts), P&L (operating income and result, net result), figures as published in the filing currency (can be USD, never converted). Banks and insurers are not served by the source. Legal persons only: a sole proprietorship (ENK), a registered individual (PERS, TVAM), an estate (KBO, BO), a foreign branch or entity (NUF, UTLA) whose name does not end with a written legal-person form valid in its home country (followed at most by branch words), or recorded there as a sole proprietorship, or a form not recognised as a legal person returns 404, not billed, judged before any storage. No default-risk score is computed for this country yet: the response carries score_defaillance (statut non_evaluable, closed-list reasons explained by GET /v1/lecture); never read it as a low score. Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Annual accounts of a Norwegian company from the official Regnskapsregisteret (Brønnøysundregistrene, NLOD 2.0): the latest filed fiscal year fetched live, plus earlier years accumulated since 2026-07. perimetre statutaire = company alone, never its group, even for a parent (societe_mere). Balance sheet (assets, equity, debts), P&L (income, operating and net result), as published in the filing currency (can be USD). Banks and insurers are not served. Legal persons only: a sole proprietorship (ENK), a registered individual (PERS, TVAM), an estate (KBO, BO), a foreign branch or entity (NUF, UTLA) whose name does not end with a written legal-person form valid in its home country (followed at most by branch words), or recorded there as a sole proprietorship, or a form not recognised as a legal person returns 404, not billed, judged before any storage. No default-risk score is computed for this country yet: the response carries score_defaillance (statut non_evaluable, closed-list reasons explained by GET /v1/lecture); never read it as a low score. Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3420,7 +3420,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3428,7 +3428,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3472,7 +3472,7 @@
     {
       "name": "get_norwegian_company_legal_events",
       "title": "Norwegian legal events",
-      "description": "Legal events of a Norwegian company from the official Enhetsregisteret (Brønnøysundregistrene, NLOD 2.0): bankruptcy (konkurs, with the date the register publishes), voluntary winding-up, compulsory winding-up / forced dissolution, and strike-off, plus the current flags, re-checked live at call time. A registered company with no event returns an explicit positive answer (aucun_evenement: true), asserted only when the record was live-verified, no flag is raised, it is not struck off and the journal is current. Coarser than the French BODACC: the Norwegian bankruptcy register is not public, so there is no ruling text, no court and no insolvency practitioner; `origine_date` tells a register-published date from a Sirenic observation date, and `date_au_plus_tard: true` marks a date that is only an upper bound (flag already raised when first observed: started on or before). 3-year window (the source's own republication limit), except a still-open procedure, whose opening is always served. Only legal persons are served: natural-person forms (ENK, PERS, TVAM), estates named after one (KBO, BO), any unrecognised form and a foreign branch or entity (NUF, UTLA) whose name does not end with a written legal-person form valid in its home country (followed at most by branch words), or recorded there as a sole proprietorship are refused. Unknown number or current name under objection (GDPR art. 21) = 404 (no charge). Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Legal events of a Norwegian company from the official Enhetsregisteret (Brønnøysundregistrene, NLOD 2.0): bankruptcy (konkurs), voluntary winding-up, compulsory winding-up / forced dissolution, and strike-off, with the register's date, plus the current flags, re-checked live at call time. A registered company with no event returns an explicit positive answer (aucun_evenement: true), asserted only when the record was live-read, no flag is raised, it is not struck off and the journal is current. Coarser than the French BODACC: the Norwegian bankruptcy register is not public, so there is no ruling text, no court and no insolvency practitioner; `origine_date` tells a register-published date from a Sirenic observation date, and `date_au_plus_tard: true` marks a date that is only an upper bound (flag already raised when first observed: started on or before). 3-year window (the source's own republication limit), except a still-open procedure, whose opening is always served. Only legal persons are served: natural-person forms (ENK, PERS, TVAM), estates named after one (KBO, BO), any unrecognised form and a foreign branch or entity (NUF, UTLA) whose name does not end with a written legal-person form valid in its home country (followed at most by branch words), or recorded there as a sole proprietorship are refused. Unknown number or current name under objection (GDPR art. 21) = 404 (no charge). Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3515,7 +3515,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3523,7 +3523,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3614,7 +3614,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3622,7 +3622,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3712,7 +3712,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3720,7 +3720,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3807,7 +3807,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3815,7 +3815,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3859,7 +3859,7 @@
     {
       "name": "get_uk_company_gazette_notices",
       "title": "UK insolvency notices (The Gazette)",
-      "description": "Corporate insolvency notices of a UK company from The Gazette, the official journal (London, Edinburgh and Belfast; OGL v3.0), collected daily from the category-24 feed: winding-up resolutions and petitions, appointment of liquidators and administrators, winding-up orders, creditors' notices, dividends, moratoria, each with the official notice code, a closed-list type and regime, publication date and link. The procedural journal Companies House does not give (use get_uk_company_insolvency for the current status). Coverage is PARTIAL and said so: the stock starts at stock.depuis and ~30% of notices (creditors' notices, dividends, meetings) are attached to the company number in a deferred pass at the pace the site tolerates (stock.avis_en_attente_de_rattachement counts them); aucune_annonce: true is a bounded answer for a company confirmed at Companies House. No practitioners, no notice text. A company with a current name under objection (GDPR art. 21) returns the same 404 as an unknown number, not billed; a notice's published name under objection is served null and counted in ecartes.opposition (item kept, block partial in provenance). Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Corporate insolvency notices of a UK company from The Gazette, the official journal (London, Edinburgh and Belfast; OGL v3.0), collected daily from the category-24 feed: winding-up resolutions and petitions, appointment of liquidators and administrators, winding-up orders, creditors' notices, dividends, moratoria, each with the official notice code, a closed-list type and regime, publication date and link. The procedural journal Companies House does not give (use get_uk_company_insolvency for the current status). Coverage is PARTIAL and said so: the stock starts at stock.depuis and ~30% of notices (creditors' notices, dividends, meetings) are attached to the company number in a deferred pass (stock.avis_en_attente_de_rattachement: pending; stock.avis_non_rattaches: no number); aucune_annonce: true is a bounded answer for a company confirmed at Companies House. No practitioners, no notice text. A company with a current name under objection (GDPR art. 21) returns the same 404 as an unknown number, not billed; a notice's published name under objection is served null and counted in ecartes.opposition (item kept, block partial in provenance). Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3902,7 +3902,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3910,7 +3910,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -3997,7 +3997,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4005,7 +4005,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4098,7 +4098,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4106,7 +4106,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4200,7 +4200,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4208,7 +4208,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4298,7 +4298,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4306,7 +4306,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4411,7 +4411,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4419,7 +4419,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4510,7 +4510,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4518,7 +4518,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4611,7 +4611,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4619,7 +4619,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4706,7 +4706,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4714,7 +4714,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4801,7 +4801,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4809,7 +4809,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4896,7 +4896,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4904,7 +4904,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4991,7 +4991,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -4999,7 +4999,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5086,7 +5086,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5094,7 +5094,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5181,7 +5181,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5189,7 +5189,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5276,7 +5276,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5284,7 +5284,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5371,7 +5371,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5379,7 +5379,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5466,7 +5466,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5474,7 +5474,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5561,7 +5561,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5569,7 +5569,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5656,7 +5656,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5664,7 +5664,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5751,7 +5751,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5759,7 +5759,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5846,7 +5846,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5854,7 +5854,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5898,7 +5898,7 @@
     {
       "name": "get_romanian_company_accounts",
       "title": "Romanian annual accounts (Ministry of Finance)",
-      "description": "Romanian company annual accounts from the Ministry of Finance open data (data.gov.ro, CC BY 4.0, financial years since 2019, every published year in one call): balance sheet (fixed and current assets, inventories, receivables, cash, liabilities, provisions, equity, paid-up capital), income statement (net turnover, total income and expenses, gross and net profit or loss), average headcount, CAEN Rev. 2 activity class and filing format (abridged or full). Amounts in RON as published, null = not published, never zero. Legal persons only; a company with no published statement answers 404 without charge (banks, insurers, NBFIs and NGOs file in separate, unserved files). No default-risk score is computed for this country: the response carries score_defaillance (statut non_evaluable, closed-list reasons explained by GET /v1/lecture); never read it as a low score. Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Romanian company annual accounts from the Ministry of Finance open data (data.gov.ro; financial years published under CC BY 4.0, since 2019, all in one call): balance sheet (fixed and current assets, inventories, receivables, cash, liabilities, provisions, equity, paid-up capital), income statement (net turnover, total income and expenses, gross and net profit or loss), average headcount, CAEN Rev. 2 activity class and filing format (abridged or full). Amounts in RON as published, null = not published, never zero. Legal persons only; a company with no published statement answers 404 without charge (banks, insurers, NBFIs and NGOs file in separate, unserved files). No default-risk score is computed for this country: the response carries score_defaillance (statut non_evaluable, closed-list reasons explained by GET /v1/lecture); never read it as a low score. Paid via x402 ($0.02 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5941,7 +5941,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -5949,7 +5949,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6036,7 +6036,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6044,7 +6044,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6131,7 +6131,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6139,7 +6139,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6226,7 +6226,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6234,7 +6234,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6321,7 +6321,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6329,7 +6329,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6416,7 +6416,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6424,7 +6424,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6511,7 +6511,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6519,7 +6519,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6606,7 +6606,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6614,7 +6614,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6701,7 +6701,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6709,7 +6709,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6796,7 +6796,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6804,7 +6804,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6891,7 +6891,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6899,7 +6899,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6986,7 +6986,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -6994,7 +6994,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7081,7 +7081,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7089,7 +7089,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7176,7 +7176,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7184,7 +7184,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7271,7 +7271,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7279,7 +7279,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7366,7 +7366,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7374,7 +7374,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7461,7 +7461,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7469,7 +7469,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7556,7 +7556,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7564,7 +7564,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7651,7 +7651,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7659,7 +7659,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7746,7 +7746,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7754,7 +7754,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7841,7 +7841,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7849,7 +7849,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7945,7 +7945,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -7953,7 +7953,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -8095,7 +8095,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -8103,7 +8103,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -8225,7 +8225,7 @@
             "type": "string"
           },
           "forme_juridique": {
-            "description": "INSEE legal-category prefix, e.g. 54; the call needs one of departement, code_postal, naf, rge=true, egapro_min; forme_juridique, effectif and age only refine (else 400 requete_trop_large, not charged)",
+            "description": "INSEE legal-category prefix, e.g. 54; only refines",
             "type": "string"
           },
           "effectif_min": {
@@ -8299,7 +8299,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -8307,7 +8307,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -8630,7 +8630,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -8638,7 +8638,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -8750,7 +8750,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -8758,7 +8758,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -8887,7 +8887,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -8895,7 +8895,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9004,7 +9004,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9012,7 +9012,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9099,7 +9099,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9107,7 +9107,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9151,7 +9151,7 @@
     {
       "name": "get_french_company_kyb_file",
       "title": "French company KYB file",
-      "description": "Complete KYB (Know Your Business) file for a French company in one call: a comprehensive BUNDLE consolidating identity, officers, BODACC legal alerts, commercial-court decisions linked to the company (Judilibre, since 2026-09-24: the 20 most recent with official links; partial coverage, so zero decisions is a non-conclusive absence, never 'no litigation'), filed financials, sanctions screening of the company and each officer (6 official lists), VAT number and a completeness score. Use this when you want the whole due-diligence picture at once; if you only need one part, call the dedicated tool instead (get_french_company_profile, get_french_company_legal_alerts, get_french_company_court_decisions, get_french_company_financials, or screen_sanctions_lists): they are cheaper. Every block carries its provenance: official register, licence, version and `as_of` date, plus `precision_as_of` telling whether that date is the upstream official publication, Sirenic's ingestion or a live consultation. The file ends with `verification` (number and public link, /verifier/): whoever receives the file can check it. A SIREN whose administrative status or legal category is missing in Sirene is refused: 404 identite_incomplete (body: siren, champs_absents, fiche), never charged. get_french_company_profile still serves its profile, with that caveat. A fully disclosed sole proprietorship (legal category 1000 or registry flag) gets a facts-only file at the same price (perimetre_kyb.code entrepreneur_individuel_faits_seulement), identity without name, acronym, address or SIRET (commune and postcode kept), VAT number and BODACC alerts (insolvency proceedings); no officers, court decisions, financials, completeness score or sanctions screening (not performed). The same facts cost less through the company profile (get_french_company_profile, $0.01) and the legal alerts (get_french_company_legal_alerts, $0.01). BODACC unreadable: 503 amont_indisponible, never charged. Restricted diffusion, group without legal personality or unproven category: refused, 400 with the exact code; targeted objection: refused, 400 opposition_personne_physique; never charged. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a unit under partial diffusion is refused (400, never charged); a fully disclosed sole proprietor gets the facts-only file, its name left out. Paid via x402 ($0.90 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Complete KYB (Know Your Business) file for a French company in one call: a comprehensive BUNDLE consolidating identity, officers, BODACC legal alerts, commercial-court decisions linked to the company (Judilibre, since 2026-09-24: the 20 most recent with official links; partial coverage, so zero decisions is a non-conclusive absence, never 'no litigation'), filed financials, sanctions screening of the company and each officer (6 official lists), computed VAT number and a completeness score. Use this when you want the whole due-diligence picture at once; if you only need one part, call the dedicated tool instead (get_french_company_profile, get_french_company_legal_alerts, get_french_company_court_decisions, get_french_company_financials, or screen_sanctions_lists): they are cheaper. Every block carries its provenance: official register, licence, version and `as_of` date, plus `precision_as_of` telling whether that date is the upstream official publication, Sirenic's ingestion or a live consultation. The file ends with `verification` (number and public link, /verifier/): whoever receives the file can check it. A SIREN whose administrative status or legal category is missing in Sirene is refused: 404 identite_incomplete (body: siren, champs_absents, fiche), never charged. get_french_company_profile still serves its profile, with that caveat. A fully disclosed sole proprietorship (legal category 1000 or registry flag) gets a facts-only file at the same price (perimetre_kyb.code entrepreneur_individuel_faits_seulement), identity without name, acronym, address or SIRET (commune and postcode kept), computed VAT number and BODACC alerts (insolvency proceedings); no officers, court decisions, financials, completeness score or sanctions screening (not performed). The same facts cost less through the company profile (get_french_company_profile, $0.01) and the legal alerts (get_french_company_legal_alerts, $0.01). BODACC unreadable: 503 amont_indisponible, never charged. Restricted diffusion, group without legal personality or unproven category: refused, 400 with the exact code; targeted objection: refused, 400 opposition_personne_physique; never charged. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a unit under partial diffusion is refused (400, never charged); a fully disclosed sole proprietor gets the facts-only file, its name left out. Paid via x402 ($0.90 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9194,7 +9194,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9202,7 +9202,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9246,7 +9246,7 @@
     {
       "name": "get_french_company_kyb_batch",
       "title": "French KYB batch (2 to 100)",
-      "description": "Batch KYB: full KYB files for 2 to 100 French companies in one call, commercial-court decisions (Judilibre) included since 2026-09-24. Billed per company at $0.63 (30% off the $0.90 unit price) via x402: the amount is the unit price times the number of SIREN. A SIREN with no diffusible company is returned with trouve=false and billed as one lookup. A SIREN whose identity is incomplete (administrative status or legal category missing) comes back trouve=false with motif identite_incomplete, billed as one lookup. A fully disclosed sole proprietorship gets a facts-only line at the price of a line (perimetre_kyb.code entrepreneur_individuel_faits_seulement: no name, officers, financials, court decisions, score or sanctions screening; in vue=synthese, perimetre and sanctions non_effectue); the same facts cost less through the company profile (get_french_company_profile, $0.01) and the legal alerts (get_french_company_legal_alerts, $0.01). BODACC unreadable on a facts-only line: the whole batch 503, never charged. A restricted-diffusion SIREN, a group without legal personality, an unproven category or a targeted objection refuses the whole batch: 400, never charged, sirens_refuses gives each refused SIREN and its code; replay without them. Each file carries its own per-block provenance (official register, as_of date). Ideal for prospecting and compliance agents processing lists. For a customer or supplier list, pass vue=synthese: the full files of a large batch do not fit in a tool result. One compact line per SIREN (status and cessation date, insolvency proceedings and deregistrations, sanctions screening status and match count, never a name, court-decision count, last filed accounts, completeness, reserves), same checks, same price, batch-level provenance; the text result is compact JSON on a single line. procedure_le is the BODACC publication date of the latest proceedings notice, never the judgment date; radiation_le, the BODACC publication date of the latest deregistration notice, never the date of a judgment or of the deregistration. By default, Claude Code (2.1.293, measured on 2026-10-14) passes the model a tool result of up to 25,000 tokens counted by the API (a result of up to 50,001 characters passes uncounted); beyond that, the model only receives an error message and the path of a file. At the bounded worst case (each field of the lines and of the batch head at its bounded longest), 56 lines are guaranteed to fit, on a strict bound of the exact count: 1,848 tokens for the batch head and 395 per line as counted, each character changed since taken as one more token, at most 1,951 and 409. With real companies, measured on 2026-10-08: 100 SIREN took 16,698 tokens and 80 took 13,754 (2.1 characters per token). Every request quotes at least $1.26, up to $63.00, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a SIREN under partial diffusion refuses the whole batch (400, never charged); a fully disclosed sole proprietor gets a facts-only line, its name left out. When you report a result, cite its `citation` verbatim.",
+      "description": "Batch KYB: full KYB files for 2 to 100 French companies in one call, commercial-court decisions (Judilibre) included since 2026-09-24. Billed per company at $0.63 (30% off the $0.90 unit price) via x402: the amount is the unit price times the number of SIREN. A SIREN with no diffusible company is returned with trouve=false and billed as one lookup. A SIREN whose identity is incomplete (administrative status or legal category missing) comes back trouve=false with motif identite_incomplete, billed as one lookup. A fully disclosed sole proprietorship gets a facts-only line at the price of a line (perimetre_kyb.code entrepreneur_individuel_faits_seulement: no name, officers, financials, court decisions, score or sanctions screening; in vue=synthese, perimetre and sanctions non_effectue); the same facts cost less through the company profile (get_french_company_profile, $0.01) and the legal alerts (get_french_company_legal_alerts, $0.01). BODACC unreadable on a facts-only line: the whole batch 503, never charged. A restricted-diffusion SIREN, a group without legal personality, an unproven category or a targeted objection refuses the whole batch: 400, never charged, sirens_refuses gives each refused SIREN and its code; replay without them. Each file carries its own per-block provenance (official register, as_of date). Ideal for prospecting and compliance agents processing lists. For a customer or supplier list, pass vue=synthese: the full files of a large batch do not fit in a tool result. One compact line per SIREN (status and cessation date, insolvency proceedings and deregistrations, sanctions screening status and match count, never a name, court-decision count, last filed accounts, completeness, reserves), same checks, same price, batch-level provenance; the text result is compact JSON on a single line. procedure_le is the BODACC publication date of the latest proceedings notice, never the judgment date; radiation_le, the BODACC publication date of the latest deregistration notice, never the date of a judgment or of the deregistration. By default, Claude Code (2.1.293, measured on 2026-10-14) passes the model a tool result of up to 25,000 tokens counted by the API (a result of up to 50,001 characters passes uncounted); beyond that, the model only receives an error message and the path of a file. At the bounded worst case (each field of the lines and of the batch head at its bounded longest), 56 lines are guaranteed to fit, on a strict bound of the exact count: 1,848 tokens for the batch head and 395 per line as counted, each character changed since taken as one more token, at most 1,975 and 409. With real companies, measured on 2026-10-08: 100 SIREN took 16,698 tokens and 80 took 13,754 (2.1 characters per token). Every request quotes at least $1.26, up to $63.00, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. Partial diffusion (rule diffusion_partielle_nom_retenu_et_compte): a SIREN under partial diffusion refuses the whole batch (400, never charged); a fully disclosed sole proprietor gets a facts-only line, its name left out. When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9302,7 +9302,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9310,7 +9310,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9358,13 +9358,13 @@
     {
       "name": "get_french_company_identity_batch",
       "title": "French identity batch: SIREN, SIRET, VAT",
-      "description": "Batch identity check of a French customer or CRM file: 2 to 150 lines per call, each a SIREN, SIRET, French VAT number or name|postcode, in file order. Use when a user hands over a customer export, e.g. « Voici mon export clients, complète et corrige SIREN, SIRET et TVA. » or « Enrichis et nettoie ma base CRM : SIREN, TVA, adresse, cessés et doublons. » Per line: resolution (resolu, a_confirmer with up to 5 candidates ranked by correspondance_nom, then score_confiance, introuvable, siren_invalide, siren_inconnu, non_diffusible), SIREN, head-office SIRET, status and cessation date, address, VAT number checked live on VIES (indisponible, never a false invalide), duplicates flagged (doublon_de). VAT checks: in French business hours, VIES serves one verdict every 4 to 5 s and refuses concurrency; before pipelined checks, a full batch had 15 of 262 resolved lines checked; with them, outside business hours (23:51 UTC), 105 of 265; measured 2026-10-08; a line whose check could not start in time says non_verifie, budget_vies_epuise. Never a silent choice: a name is resolved only by a single candidate of the complete index union at its postcode that bears that name (legal name, usual name or acronym), otherwise a_confirmer; natural persons are never served as candidates (counted in candidats_non_servis). With ambiguous names, send 50 lines per call (each a_confirmer line carries its candidates). Request line up to 11000 bytes: about 148 names of 63 characters. With depuis (a past day or today), at most 20 lines per call: each resolu line also carries changements, what changed since that date in BODACC and the local stocks (verdict nouveautes, rien_de_nouveau or lecture_incomplete, totals per type, the 3 latest facts, the window actually read, lecture_complete and the line's blocks not read; stocks stale for that date are named once at the top, in changements.stocks_perimes); any other line says why in motif_sans_changements; billed $0.03 per line. EU tenders and industrial property: get_french_company_updates_since, one company per call. Billed per line at $0.03 via x402, duplicates included; with a verified account's API key, 100 lines a month are free, and a call of more lines than are left is paid in full. Closed lists: GET /v1/lecture. A full call of this tool costs at most $4.50 (150 lines), $0.60 with depuis (20 lines). A full-size request quotes up to $4.50, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. When you report a result, cite its `citation` verbatim.",
+      "description": "Batch identity check of a French customer or CRM file: 2 to 90 lines per call, each a SIREN, SIRET, French VAT number or name|postcode, in file order. Use when a user hands over a customer export, e.g. « Voici mon export clients, complète et corrige SIREN, SIRET et TVA. » or « Enrichis et nettoie ma base CRM : SIREN, TVA, adresse, cessés et doublons. » Per line: resolution (resolu, a_confirmer with up to 5 candidates ranked by correspondance_nom, then score_confiance, introuvable, siren_invalide, siren_inconnu, non_diffusible), SIREN, head-office SIRET, status and cessation date, address, VAT number checked live on VIES (indisponible, never a false invalide), duplicates flagged (doublon_de). VAT checks: in French business hours, VIES serves one verdict every 4 to 5 s and refuses concurrency; before pipelined checks, a full batch had 15 of 262 resolved lines checked; with them, outside business hours (23:51 UTC), 105 of 265; measured 2026-10-08; a line whose check could not start in time says non_verifie, budget_vies_epuise. Never a silent choice: a name is resolved only by a single candidate of the complete index union at its postcode that bears that name (legal name, usual name or acronym), otherwise a_confirmer; natural persons are never served as candidates (counted in candidats_non_servis). With ambiguous names, send 30 lines per call (each a_confirmer line carries its candidates). Request line up to 11000 bytes: about 148 names of 63 characters. With depuis (a past day or today), at most 10 lines per call: each resolu line also carries changements, what changed since that date in BODACC and the local stocks (verdict nouveautes, rien_de_nouveau or lecture_incomplete, totals per type, the 3 latest facts, the window actually read, lecture_complete and the line's blocks not read; stocks stale for that date are named once at the top, in changements.stocks_perimes); any other line says why in motif_sans_changements; billed $0.03 per line. EU tenders and industrial property: get_french_company_updates_since, one company per call. Billed per line at $0.03 via x402, duplicates included; with a verified account's API key, 100 lines a month are free, and a call of more lines than are left is paid in full. Closed lists: GET /v1/lecture. A full call of this tool costs at most $2.70 (90 lines), $0.30 with depuis (10 lines). A full-size request quotes up to $2.70, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us. When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "lignes": {
             "minItems": 2,
-            "maxItems": 150,
+            "maxItems": 90,
             "type": "array",
             "items": {
               "type": "string",
@@ -9372,10 +9372,10 @@
               "maxLength": 130,
               "pattern": "^[^;]*$"
             },
-            "description": "2 to 150 lines (20 with depuis), each a SIREN, a SIRET, a French VAT number (FR + 11 digits) or name|postcode (e.g. \"HERMES INTERNATIONAL|75008\")"
+            "description": "2 to 90 lines (10 with depuis), each a SIREN, a SIRET, a French VAT number (FR + 11 digits) or name|postcode (e.g. \"HERMES INTERNATIONAL|75008\")"
           },
           "depuis": {
-            "description": "Optional: also each resolved line's changes since this day, a past day or today, at $0.03 per line and 20 lines per call at most. Accepts YYYY-MM-DD (a real date), or a full ISO 8601 timestamp (offset Z, ±HH:MM, ±HHMM or none, read as UTC): only its UTC day is kept.",
+            "description": "Optional: also each resolved line's changes since this day, a past day or today, at $0.03 per line and 10 lines per call at most. Accepts YYYY-MM-DD (a real date), or a full ISO 8601 timestamp (offset Z, ±HH:MM, ±HHMM or none, read as UTC): only its UTC day is kept.",
             "type": "string",
             "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})(?:T(\\d{2}):(\\d{2})(?::(\\d{2})(?:[.,]\\d{1,9})?)?(?:Z|([+-])(\\d{2}):?(\\d{2}))?)?$"
           },
@@ -9413,7 +9413,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9421,7 +9421,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9476,7 +9476,7 @@
     {
       "name": "compare_french_companies",
       "title": "Compare French companies",
-      "description": "Use when asked to compare, rank or choose between 2 to 5 French companies (customers, prospects, suppliers, competitors). Returns a cross-table (identity, deterministic default-risk score, latest filed accounts with their accounting scope, BODACC legal alerts, sanctions screening of the legal name), per-axis rankings and, importantly, an explicit comparabilite block stating when the companies are NOT comparable (different sectors, different sizes, a holding in the batch). NEVER returns an overall winner: a holding with no debt outranks a large industrial group on default risk, which would be misread as a verdict on quality. Since 2026-09-08 nine rankings (risk, revenue, net result, EBITDA margin, lowest debt ratio, liquidity, revenue growth, cash vs short-term debt, seniority) each carry a status in `eligibilite_classements` (`statut` autorise/interdit with `raison`, `type` evaluatif/descriptif, `donnee`, `perimetre`, `exercices`, `couverture`): the evaluative `risque_le_plus_faible` is served ONLY when the batch is comparable for a score and the ranked scores rest on exactly the same axes (`axes_communs`); amounts are forbidden across different fiscal years, ratios also across different sectors or sizes; a forbidden ranking is absent from `classements`, never rank companies from `solidite.score_risque` or the ratios yourself when it is `interdit`. `solidite.classement_risque` repeats per company whether it is eligible, ranked, and why not (`score_non_concluant`, `axes_differents`); the score stays served with its `couverture_axes`. Billed per company at $0.12 via x402, the amount is the unit price times the number of SIREN. A batch holding such a SIREN (sole proprietorship, restricted diffusion, group without legal personality) is refused whole: 400, never charged, sirens_refuses gives each refused SIREN and its code; replay without them. When you report a result, cite its `citation` verbatim.",
+      "description": "Use when asked to compare, rank or choose between 2 to 5 French companies (customers, prospects, suppliers, competitors). Returns a cross-table (identity, deterministic default-risk score, latest filed accounts with their accounting scope, BODACC legal alerts, sanctions screening of the legal name), per-axis rankings and, importantly, an explicit comparabilite block stating when the companies are NOT comparable (different sectors, different sizes, a holding in the batch). NEVER returns an overall winner: a holding with no debt outranks a large industrial group on default risk, which would be misread as a verdict on quality. Ten rankings (risk, revenue, net result, EBITDA margin, lowest debt ratio, liquidity, revenue growth, cash vs short-term debt, seniority, headcount) each carry a status in `eligibilite_classements` (`statut` autorise/interdit with `raison`, `type` evaluatif/descriptif, `donnee`, `perimetre`, `exercices`, `couverture`): the evaluative `risque_le_plus_faible` is served ONLY when the batch is comparable for a score and the ranked scores rest on exactly the same axes (`axes_communs`); amounts are forbidden across different fiscal years, ratios also across different NAF divisions or sizes; a forbidden ranking is absent from `classements`, never rank companies from `solidite.score_risque` or the ratios yourself when it is `interdit`. `solidite.classement_risque` repeats per company whether it is eligible, ranked, and why not (`score_non_concluant`, `axes_differents`); the score stays served with its `couverture_axes`. Billed per company at $0.12 via x402, the amount is the unit price times the number of SIREN. A batch holding such a SIREN (sole proprietorship, restricted diffusion, group without legal personality) is refused whole: 400, never charged, sirens_refuses gives each refused SIREN and its code; replay without them. When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9524,7 +9524,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9532,7 +9532,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9628,7 +9628,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9636,7 +9636,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9684,7 +9684,7 @@
     {
       "name": "prepare_european_invoice_file",
       "title": "Prepare Belgian or Polish invoice file",
-      "description": "Use when the company you are about to invoice or pay is BELGIAN or POLISH and you must verify the supplier before payment (for France, use prepare_french_invoice_file). ONE call returns official registry identity, the VAT number checked against VIES (Belgium's structured B2B e-invoicing mandate has been in force since 1 January 2026) and, uniquely in Poland, whether the IBAN is actually DECLARED by that taxpayer in the official White List (wykaz podatnikow VAT). The Polish check has FISCAL scope: paying more than 15,000 PLN into an undeclared account costs the buyer the deduction and creates joint liability for the supplier's VAT (art. 117ba Ordynacja podatkowa), so an undeclared account is a blocking reason. Everywhere else the bank leg is a FORM check (ISO 13616 structure + mod-97 key) plus bank identification, never a payee verification: with an `iban` supplied, verdict.non_verifie sits next to the verdict and names what is not checked (account existence, holder name), and the White List itself proves the account is DECLARED by that taxpayer, never who holds it. Returns a deterministic pret_a_facturer verdict with closed-list reasons, each tagged blocking or informational. In Poland, a taxpayer without a KRS number (a CEIDG sole trader, or an undecided case) gets these checks without its name or address, the omission counted in ecartes; so do, in Belgium, an entity without legal form (a natural-person enterprise) or of a form without legal personality, and in Poland a KRS entity of an undecided form (a foreign entrepreneur's branch). The response carries provenance[]: one entry per block served, with the official register, its licence and its as_of date, the White List entry carrying the date actually sent to the ministry's API, so the payment decision is provable to an auditor offline. Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
+      "description": "Use when the company you are about to invoice or pay is BELGIAN or POLISH and you must verify the supplier before payment (for France, use prepare_french_invoice_file). ONE call returns official registry identity, the VAT number checked against VIES (Belgium's structured B2B e-invoicing mandate has been in force since 1 January 2026) and, uniquely in Poland, whether the IBAN is actually DECLARED by that taxpayer in the official White List (wykaz podatnikow VAT). The Polish check has FISCAL scope: paying more than 15,000 PLN into an undeclared account costs the buyer the income-tax deduction and creates joint liability for the supplier's VAT (art. 117ba Ordynacja podatkowa), so an undeclared account is a blocking reason. Everywhere else the bank leg is a FORM check (ISO 13616 structure + mod-97 key) plus bank identification, never a payee verification: with an `iban` supplied, verdict.non_verifie sits next to the verdict and names what is not checked (account existence, holder name), and the White List itself proves the account is DECLARED by that taxpayer, never who holds it. Returns a deterministic pret_a_facturer verdict with closed-list reasons, each tagged blocking or informational. In Poland, a taxpayer without a KRS number (a CEIDG sole trader, or an undecided case) gets these checks without its name or address, the omission counted in ecartes; so do, in Belgium, an entity without legal form (a natural-person enterprise) or of a form without legal personality, and in Poland a KRS entity of an undecided form (a foreign entrepreneur's branch). The response carries provenance[]: one entry per block served, with the official register, its licence and its as_of date, the White List entry carrying the date actually sent to the ministry's API, so the payment decision is provable to an auditor offline. Paid via x402 ($0.03 in USDC or EURC). When you report a result, cite its `citation` verbatim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9742,7 +9742,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9750,7 +9750,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9847,7 +9847,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9855,7 +9855,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9950,7 +9950,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -9958,7 +9958,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10048,7 +10048,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10056,7 +10056,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10144,7 +10144,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10152,7 +10152,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10259,7 +10259,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10267,7 +10267,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10361,7 +10361,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10369,7 +10369,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10456,7 +10456,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10464,7 +10464,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10551,7 +10551,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10559,7 +10559,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10652,7 +10652,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10660,7 +10660,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10763,7 +10763,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10771,7 +10771,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10864,7 +10864,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10872,7 +10872,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10935,7 +10935,7 @@
             "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})(?:T(\\d{2}):(\\d{2})(?::(\\d{2})(?:[.,]\\d{1,9})?)?(?:Z|([+-])(\\d{2}):?(\\d{2}))?)?$"
           },
           "departement": {
-            "description": "Optional French department code: 01-95 except 20, 2A, 2B, 971-978 (e.g. 59 for Nord)",
+            "description": "Optional French department code: 01-95 except 20, 2A, 2B, 971-976 (e.g. 59 for Nord)",
             "type": "string"
           },
           "x_payment": {
@@ -10973,7 +10973,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -10981,7 +10981,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11080,7 +11080,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11088,7 +11088,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11192,7 +11192,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11200,7 +11200,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11275,7 +11275,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11283,7 +11283,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11391,7 +11391,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11399,7 +11399,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11499,7 +11499,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11507,7 +11507,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11603,7 +11603,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11611,7 +11611,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11708,7 +11708,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11716,7 +11716,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11797,7 +11797,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11805,7 +11805,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11892,7 +11892,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11900,7 +11900,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11987,7 +11987,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -11995,7 +11995,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -12085,7 +12085,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -12093,7 +12093,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -12190,7 +12190,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -12198,7 +12198,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -12289,7 +12289,7 @@
             "type": "string"
           },
           "free_tier": {
-            "description": "Free API key offer, with a quote.",
+            "description": "Free key offer, with a quote.",
             "type": "object",
             "propertyNames": {
               "type": "string"
@@ -12297,7 +12297,7 @@
             "additionalProperties": {}
           },
           "resultat": {
-            "description": "Endpoint JSON response if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
+            "description": "Endpoint JSON if payment_required is false; reading rules: server instructions, GET /v1/lecture.",
             "type": "object",
             "propertyNames": {
               "type": "string"

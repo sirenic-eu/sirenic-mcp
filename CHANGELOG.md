@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.2 (2026-12-25)
+## 0.2.2 (2026-12-26)
 
 - Snapshot read again from the Sirenic server 1.3.0: 122 tools. 0.2.1 withdrew 55 tools at startup, because their input
   schema had changed on the server since its snapshot of 2026-12-22, and served 66.
@@ -8,6 +8,9 @@
 - European company identifiers are accepted as people write them, with spaces, dots or dashes: the server reads them. The
   snapshot of 0.2.1 carried the strict patterns, one form per country.
 - `create_surveillance_watch`: the list of targets may be longer (9,099 characters instead of 4,000).
+- Two batch tools read fewer lines per call, so that the result fits what an assistant reads:
+  `get_french_company_default_risk_batch` takes 50 SIREN numbers at most (100 before), and `get_french_company_identity_batch`
+  90 lines (150 before), or 10 with `depuis` (20 before). Larger calls are refused before any quote, not charged.
 
 ## 0.2.1 (2026-12-22)
 
